@@ -1,0 +1,328 @@
+{
+  "receta": "2c1e769b574b71fe79d4d637a74f13b417891698f768bc07d64f3bb243e43377",
+  "vista_px": [
+    720,
+    540
+  ],
+  "fila": 360,
+  "tolerancia_x_px": 4,
+  "estados": {
+    "cotejado": 9
+  },
+  "aciertos": 20,
+  "omisiones": 8,
+  "cruces_sin_pareja": 5,
+  "fotogramas": [
+    {
+      "carretera": "N-630",
+      "fotograma": 80,
+      "anclas_x": [
+        78,
+        256,
+        437
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\N-630_f00080.json",
+      "aciertos": [
+        {
+          "ancla_x": 78,
+          "cruce": [
+            72.0,
+            79.67
+          ]
+        },
+        {
+          "ancla_x": 437,
+          "cruce": [
+            433.97,
+            438.75
+          ]
+        }
+      ],
+      "omisiones_x": [
+        256
+      ],
+      "cruces_sin_pareja": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 240,
+      "anclas_x": [
+        99,
+        278,
+        459
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\N-630_f00240.json",
+      "aciertos": [
+        {
+          "ancla_x": 99,
+          "cruce": [
+            95.13,
+            100.5
+          ]
+        },
+        {
+          "ancla_x": 278,
+          "cruce": [
+            273.63,
+            279.8
+          ]
+        },
+        {
+          "ancla_x": 459,
+          "cruce": [
+            455.69,
+            462.69
+          ]
+        }
+      ],
+      "omisiones_x": [],
+      "cruces_sin_pareja": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 400,
+      "anclas_x": [
+        73,
+        262,
+        277,
+        444
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\N-630_f00400.json",
+      "aciertos": [
+        {
+          "ancla_x": 73,
+          "cruce": [
+            66.5,
+            74.25
+          ]
+        },
+        {
+          "ancla_x": 262,
+          "cruce": [
+            257.5,
+            266.75
+          ]
+        },
+        {
+          "ancla_x": 444,
+          "cruce": [
+            440.23,
+            446.45
+          ]
+        }
+      ],
+      "omisiones_x": [
+        277
+      ],
+      "cruces_sin_pareja": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 240,
+      "anclas_x": [
+        158,
+        320,
+        466
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\M-612_f00240.json",
+      "aciertos": [
+        {
+          "ancla_x": 158,
+          "cruce": [
+            155.06,
+            158.75
+          ]
+        },
+        {
+          "ancla_x": 320,
+          "cruce": [
+            316.12,
+            320.75
+          ]
+        },
+        {
+          "ancla_x": 466,
+          "cruce": [
+            463.02,
+            468.17
+          ]
+        }
+      ],
+      "omisiones_x": [],
+      "cruces_sin_pareja": [
+        [
+          1.25,
+          7.17
+        ]
+      ]
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 720,
+      "anclas_x": [
+        174,
+        313,
+        467
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\M-612_f00720.json",
+      "aciertos": [
+        {
+          "ancla_x": 313,
+          "cruce": [
+            310.08,
+            314.75
+          ]
+        },
+        {
+          "ancla_x": 467,
+          "cruce": [
+            462.75,
+            470.08
+          ]
+        }
+      ],
+      "omisiones_x": [
+        174
+      ],
+      "cruces_sin_pareja": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1200,
+      "anclas_x": [
+        213,
+        330,
+        456
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\M-612_f01200.json",
+      "aciertos": [
+        {
+          "ancla_x": 213,
+          "cruce": [
+            209.58,
+            210.42
+          ]
+        },
+        {
+          "ancla_x": 330,
+          "cruce": [
+            326.83,
+            330.83
+          ]
+        },
+        {
+          "ancla_x": 456,
+          "cruce": [
+            453.05,
+            458.75
+          ]
+        }
+      ],
+      "omisiones_x": [],
+      "cruces_sin_pareja": [
+        [
+          84.25,
+          85.5
+        ],
+        [
+          498.08,
+          504.75
+        ],
+        [
+          520.0,
+          521.0
+        ],
+        [
+          554.5,
+          558.92
+        ]
+      ]
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 560,
+      "anclas_x": [
+        120,
+        242,
+        369
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\CU-V-3321_f00560.json",
+      "aciertos": [
+        {
+          "ancla_x": 120,
+          "cruce": [
+            116.38,
+            121.17
+          ]
+        }
+      ],
+      "omisiones_x": [
+        242,
+        369
+      ],
+      "cruces_sin_pareja": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 1760,
+      "anclas_x": [
+        121,
+        241,
+        252,
+        360
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\CU-V-3321_f01760.json",
+      "aciertos": [
+        {
+          "ancla_x": 121,
+          "cruce": [
+            119.0,
+            121.67
+          ]
+        },
+        {
+          "ancla_x": 241,
+          "cruce": [
+            236.26,
+            242.82
+          ]
+        },
+        {
+          "ancla_x": 360,
+          "cruce": [
+            357.25,
+            361.5
+          ]
+        }
+      ],
+      "omisiones_x": [
+        252
+      ],
+      "cruces_sin_pareja": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 2880,
+      "anclas_x": [
+        113,
+        368
+      ],
+      "estado": "cotejado",
+      "resultado": "recorrido\\fotogramas\\CU-V-3321_f02880.json",
+      "aciertos": [],
+      "omisiones_x": [
+        113,
+        368
+      ],
+      "cruces_sin_pareja": []
+    }
+  ]
+}

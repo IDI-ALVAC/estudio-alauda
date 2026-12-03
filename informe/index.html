@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe del recorrido</title><style>body{margin:0;font:15px/1.45 'Segoe UI',sans-serif;color:#19323e}header{display:flex;align-items:center;justify-content:space-between;padding:6px 16px}h1{font-size:20px}a{color:#145876}iframe{width:100%;height:calc(100vh - 65px);border:0}</style>
+<header><h1 id="titulo"></h1><div><button id="verpdf" type="button" aria-pressed="false">Ver páginas del PDF</button> <a id="pdf" download>Descargar PDF</a></div></header>
+<details style="padding:0 16px 7px"><summary>Revisión personal de este navegador</summary><p id="recuento"></p>
+<label>Nota para la revisión <textarea id="nota" maxlength="4000" rows="2"></textarea></label>
+<button id="guardarnota">Guardar nota local</button> <button id="exportarnota">Descargar revisión HTML</button><span id="estado" role="status"></span></details>
+<iframe id="informeVista" title="Informe preparado"></iframe>
+<script>
+const q=new URLSearchParams(location.search),r=q.get('carretera'),v=q.get('variante')||'tecnico';
+const rotulo={tecnico:'Informe técnico',resumen:'Resumen del recorrido',conservacion:'Propuestas de conservación'};
+if(['M-612','N-630','CU-V-3321'].includes(r)&&Object.hasOwn(rotulo,v)){
+    document.getElementById('titulo').textContent=rotulo[v]+' · '+r;
+    document.getElementById('informeVista').src=r+'-'+v+'.html';
+    const a=document.getElementById('pdf');a.href=r+'-'+v+'.pdf';a.download=r+'-'+v+'.pdf';
+    const visor=document.getElementById('informeVista'),b=document.getElementById('verpdf');
+    let pdf=false;
+    b.onclick=()=>{pdf=!pdf;b.setAttribute('aria-pressed',String(pdf));b.textContent=pdf?'Volver al informe':'Ver páginas del PDF';
+        visor.src=r+'-'+v+(pdf&&v!=='tecnico'?'-paginas':'')+'.html';};
+    (async()=>{
+        const cobertura=await (await fetch('../datos/cobertura.json')).json(),via=cobertura.find(x=>x.via===r);
+        const root=new URL('../',location.href).pathname, prefijo=root+':etiquetas:'+r+':'+via.video_sha256+':';
+        const key=root+':revision:'+r+':'+via.indice_sha256+':'+v,nota=document.getElementById('nota'),est=document.getElementById('estado');
+        const cambios=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefijo)).map(k=>JSON.parse(localStorage.getItem(k)));
+        const detalle=document.querySelector('details');detalle.ontoggle=()=>{
+            if(detalle.open){const n=cambios().length;nota.value=localStorage.getItem(key)||'';
+                document.getElementById('recuento').textContent=n+(n===1?' etiqueta guardada':' etiquetas guardadas')+' en este navegador para '+r+'.';}
+        };
+        document.getElementById('guardarnota').onclick=()=>{localStorage.setItem(key,nota.value);est.textContent=' Nota guardada en este navegador.';};
+        document.getElementById('exportarnota').onclick=async()=>{
+            try{
+                const resp=await fetch(r+'-'+v+'.html');if(!resp.ok)throw Error('No se pudo leer el informe preparado.');
+                const reporte=new DOMParser().parseFromString(await resp.text(),'text/html'),apartado=reporte.createElement('section');
+                const texto=(tag,t)=>{const n=reporte.createElement(tag);n.textContent=t;apartado.append(n);};
+                texto('h2','Revisión personal · '+r);texto('p','Índice de origen SHA-256 '+via.indice_sha256);
+                if(nota.value.trim())texto('p',nota.value.trim());
+                for(const e of cambios())texto('p','Fotograma '+e.fotograma+' · '+e.vista+' · '+e.categoria+' · '+e.clase+' · decisión '+e.estado+' · contorno '+e.contorno+(e.nota?' · '+e.nota:''));
+                reporte.body.append(apartado);
+                const u=URL.createObjectURL(new Blob(['<!doctype html>'+reporte.documentElement.outerHTML],{type:'text/html'}));
+                const link=document.createElement('a');link.href=u;link.download=r+'-'+v+'-revision.html';link.click();setTimeout(()=>URL.revokeObjectURL(u),15000);
+                est.textContent=' Revisión preparada para descargar.';
+            }catch(error){est.textContent=' '+error.message;}
+        };
+    })().catch(error=>{document.getElementById('estado').textContent=error.message;});
+}else document.getElementById('titulo').textContent='Seleccione una vía y una variante de informe.';
+</script></html>

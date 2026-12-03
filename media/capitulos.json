@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "carreteras": {
+    "M-612": {
+      "fps": 2,
+      "fotogramas": 1462,
+      "duracion": 731.0,
+      "capitulos": [
+        {
+          "src": "media/M-612/01.mp4",
+          "inicio": 0.0,
+          "fin": 50.0,
+          "primer_fotograma": 0,
+          "fotogramas": 100,
+          "offset": 0.0,
+          "bytes": 10878087,
+          "sha256": "588bc590f75ca951325a8e777a5c8fec4555d54c5ab675b1eac7cab6d63d28df"
+        },
+        {
+          "src": "media/M-612/02.mp4",
+          "inicio": 50.0,
+          "fin": 90.0,
+          "primer_fotograma": 100,
+          "fotogramas": 80,
+          "offset": 0.0,
+          "bytes": 7445461,
+          "sha256": "526dd6fd5980c5cf7c381fe5977adfc05af82ea25da50a5ae5688a4ec704d1eb"
+        },
+        {
+          "src": "media/M-612/03.mp4",
+          "inicio": 90.0,
+          "fin": 102.0,
+          "primer_fotograma": 180,
+          "fotogramas": 24,
+          "offset": 0.0,
+          "bytes": 2957445,
+          "sha256": "9e9624a158cc8ceeb5ae9f08691199267d78835c29e73e05339567d998ceb624"
+        },
+        {
+          "src": "media/M-612/04.mp4",
+          "inicio": 102.0,
+          "fin": 145.5,
+          "primer_fotograma": 204,
+          "fotogramas": 87,
+          "offset": 0.0,
+          "bytes": 7696473,
+          "sha256": "dc3655562553f14566ea1a9f85c84384cfae65276eaf9ea2346ca16a48333e91"
+        },
+        {
+          "src": "media/M-612/05.mp4",
+          "inicio": 145.5,
+          "fin": 176.5,
+          "primer_fotograma": 291,
+          "fotogramas": 62,
+          "offset": 0.0,
+          "bytes": 5654570,
+          "sha256": "b615aec2e6243690733bf736b4e41020954616736a9eb79423d9447108bb250f"
+        },
+        {
+          "src": "media/M-612/06.mp4",
+          "inicio": 176.5,
+          "fin": 219.5,
+          "primer_fotograma": 353,
+          "fotogramas": 86,
+          "offset": 0.0,
+          "bytes": 8456389,
+          "sha256": "51ab19cf044de6d3467ddd583a2343419ea21da2c0684898c5e4565d3a6713fb"
+        },
+        {
+          "src": "media/M-612/07.mp4",
+          "inicio": 219.5,
+          "fin": 251.0,
+          "primer_fotograma": 439,
+          "fotogramas": 63,
+          "offset": 0.0,
+          "bytes": 5333611,
+          "sha256": "2d626fc52744008c9e6a4cfd709f25042000c067ec2f9388f52f43b4142cf356"
+        },
+        {
+          "src": "media/M-612/08.mp4",
+          "inicio": 251.0,
+          "fin": 305.0,
+          "primer_fotograma": 502,
+          "fotogramas": 108,
+          "offset": 0.0,
+          "bytes": 9124664,
+          "sha256": "5ea2956b00972272121ed5da5bba2cf763cc088bdd15481fd9787f725893e5ae"
+        },
+        {
+          "src": "media/M-612/09.mp4",
+          "inicio": 305.0,
+          "fin": 363.5,
+          "primer_fotograma": 610,
+          "fotogramas": 117,
+          "offset": 0.0,
+          "bytes": 11153468,
+          "sha256": "376bd35f03ac44259cac71b74570fdb003cf8ae22f51a6dd483992b83551b799"
+        },
+        {
+          "src": "media/M-612/10.mp4",
+          "inicio": 363.5,
+          "fin": 421.5,
+          "primer_fotograma": 727,
+          "fotogramas": 116,
+          "offset": 0.0,
+          "bytes": 10238717,
+          "sha256": "8ecca1c10bffe595d7be441ce3269f92d256738605ed02c850fe1a237c72e49d"
+        },
+        {
+          "src": "media/M-612/11.mp4",
+          "inicio": 421.5,
+          "fin": 469.5,
+          "primer_fotograma": 843,
+          "fotogramas": 96,
+          "offset": 0.0,
+          "bytes": 9224714,
+          "sha256": "610fc1025e8729df9c1c1c64490504c244953974504e0c349a9bb5ece5820ee5"
+        },
+        {
+          "src": "media/M-612/12.mp4",
+          "inicio": 469.5,
+          "fin": 515.0,
+          "primer_fotograma": 939,
+          "fotogramas": 91,
+          "offset": 0.0,
+          "bytes": 8818918,
+          "sha256": "6dafd949e1028ab91634d0283a3825577050c70c86d569f2245ead6c86f5db2f"
+        },
+        {
+          "src": "media/M-612/13.mp4",
+          "inicio": 515.0,
+          "fin": 562.0,
+          "primer_fotograma": 1030,
+          "fotogramas": 94,
+          "offset": 0.0,
+          "bytes": 8605654,
+          "sha256": "3528cdd94849ad03ec203587786d4f5162ee6c02c91ba8cb90312120b61be7c1"
+        },
+        {
+          "src": "media/M-612/14.mp4",
+          "inicio": 562.0,
+          "fin": 593.0,
+          "primer_fotograma": 1124,
+          "fotogramas": 62,
+          "offset": 0.0,
+          "bytes": 6370048,
+          "sha256": "466edf7787d1d3931eb50dbc5d2ddcc998779908f516115efe2d9caaca812650"
+        },
+        {
+          "src": "media/M-612/15.mp4",
+          "inicio": 593.0,
+          "fin": 621.5,
+          "primer_fotograma": 1186,
+          "fotogramas": 57,
+          "offset": 0.0,
+          "bytes": 6681527,
+          "sha256": "d7304a7e909aacc3afaef5be3dc04b365cf0f7db647327629ae9efa85db33167"
+        },
+        {
+          "src": "media/M-612/16.mp4",
+          "inicio": 621.5,
+          "fin": 647.0,
+          "primer_fotograma": 1243,
+          "fotogramas": 51,
+          "offset": 0.0,
+          "bytes": 6407211,
+          "sha256": "aa747ab595b7256942c65e9eb753651058d4167b38c3af985774d2f0c862d430"
+        },
+        {
+          "src": "media/M-612/17.mp4",
+          "inicio": 647.0,
+          "fin": 679.5,
+          "primer_fotograma": 1294,
+          "fotogramas": 65,
+          "offset": 0.0,
+          "bytes": 6107554,
+          "sha256": "4d05f28c86acb3f6b0cc5ac6b58ff50741db64439e43a3170549c21224ffa0ba"
+        },
+        {
+          "src": "media/M-612/18.mp4",
+          "inicio": 679.5,
+          "fin": 722.0,
+          "primer_fotograma": 1359,
+          "fotogramas": 85,
+          "offset": 0.0,
+          "bytes": 9034487,
+          "sha256": "26bd7b62698616c411997861fddd091b734b36bec709ada2c18bd4b70e54516d"
+        },
+        {
+          "src": "media/M-612/19.mp4",
+          "inicio": 722.0,
+          "fin": 731.0,
+          "primer_fotograma": 1444,
+          "fotogramas": 18,
+          "offset": 0.0,
+          "bytes": 2344328,
+          "sha256": "f47cccf12aa6c50e57ce16b936dc34efbd8d25efab61c261c3ff14866a56a650"
+        }
+      ]
+    },
+    "N-630": {
+      "fps": 5,
+      "fotogramas": 523,
+      "duracion": 104.6,
+      "capitulos": [
+        {
+          "src": "media/N-630/01.mp4",
+          "inicio": 0.0,
+          "fin": 41.4,
+          "primer_fotograma": 0,
+          "fotogramas": 207,
+          "offset": 0.0,
+          "bytes": 4988568,
+          "sha256": "c39d14603b13876f417165ee592ef8768c60ffd0310554dceb883a902ad0bd8d"
+        },
+        {
+          "src": "media/N-630/02.mp4",
+          "inicio": 41.4,
+          "fin": 65.2,
+          "primer_fotograma": 207,
+          "fotogramas": 119,
+          "offset": 0.0,
+          "bytes": 3968141,
+          "sha256": "75e5cf852c4107e5d31dcd628ef8fc2250eb336a667ef6be2ea9fe2925ef4614"
+        },
+        {
+          "src": "media/N-630/03.mp4",
+          "inicio": 65.2,
+          "fin": 104.6,
+          "primer_fotograma": 326,
+          "fotogramas": 197,
+          "offset": 0.0,
+          "bytes": 7957564,
+          "sha256": "de35a3dee95d43f187a4e028ed383c55f2de424f7bf0993399747cb4e71f8d0d"
+        }
+      ]
+    },
+    "CU-V-3321": {
+      "fps": 5,
+      "fotogramas": 3504,
+      "duracion": 700.8,
+      "capitulos": [
+        {
+          "src": "media/CU-V-3321/01.mp4",
+          "inicio": 0.0,
+          "fin": 50.0,
+          "primer_fotograma": 0,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 10560727,
+          "sha256": "0bc2748aedc406373111eaef2c90e0268fbfa6d6287c804bbb31cd491aba95a1"
+        },
+        {
+          "src": "media/CU-V-3321/02.mp4",
+          "inicio": 50.0,
+          "fin": 100.0,
+          "primer_fotograma": 250,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 10504971,
+          "sha256": "6abf090c24e683b6c009669c118c0fa42468a6f934550b29c3b3887792870c7f"
+        },
+        {
+          "src": "media/CU-V-3321/03.mp4",
+          "inicio": 100.0,
+          "fin": 150.0,
+          "primer_fotograma": 500,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 10546824,
+          "sha256": "f67ea588a3e6577f7d65a7f533f3580af5714c388f018e4986a5d228f05290d7"
+        },
+        {
+          "src": "media/CU-V-3321/04.mp4",
+          "inicio": 150.0,
+          "fin": 200.0,
+          "primer_fotograma": 750,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 11401165,
+          "sha256": "ae8e8fe339c56ae6a5c7a8522780c4f6fd1dc3d0ae5532b5227bd67cf1fda0ce"
+        },
+        {
+          "src": "media/CU-V-3321/05.mp4",
+          "inicio": 200.0,
+          "fin": 250.0,
+          "primer_fotograma": 1000,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 12471798,
+          "sha256": "fff8a91c7180ea25689b05c12040e1c888eee48faf5265b197e245f3d21e545a"
+        },
+        {
+          "src": "media/CU-V-3321/06.mp4",
+          "inicio": 250.0,
+          "fin": 300.0,
+          "primer_fotograma": 1250,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 11068471,
+          "sha256": "729b862a12f6af22845a3b5cbc485195425ac672000602861261e4640463eae8"
+        },
+        {
+          "src": "media/CU-V-3321/07.mp4",
+          "inicio": 300.0,
+          "fin": 350.0,
+          "primer_fotograma": 1500,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 10684457,
+          "sha256": "be0481c74adf5e893a8356fd09e22faab614080c9335cbeb0f42697d0462320b"
+        },
+        {
+          "src": "media/CU-V-3321/08.mp4",
+          "inicio": 350.0,
+          "fin": 400.0,
+          "primer_fotograma": 1750,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 11494841,
+          "sha256": "e38c2ce055056ebf5f6e1d36c64425d39b41706e2bf63c14ac75816ff0614ff6"
+        },
+        {
+          "src": "media/CU-V-3321/09.mp4",
+          "inicio": 400.0,
+          "fin": 450.0,
+          "primer_fotograma": 2000,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 13251925,
+          "sha256": "becf58e070918b01e6e1835b93482283e3d95a10bc199d9b1813527b0be659f4"
+        },
+        {
+          "src": "media/CU-V-3321/10.mp4",
+          "inicio": 450.0,
+          "fin": 494.4,
+          "primer_fotograma": 2250,
+          "fotogramas": 222,
+          "offset": 0.0,
+          "bytes": 11562942,
+          "sha256": "9a4211db6c24a72616897b8de8a69f18e407657e384642dae51c1f8a5849cf23"
+        },
+        {
+          "src": "media/CU-V-3321/11.mp4",
+          "inicio": 494.4,
+          "fin": 526.2,
+          "primer_fotograma": 2472,
+          "fotogramas": 159,
+          "offset": 0.0,
+          "bytes": 7302874,
+          "sha256": "1529e9513e54e5aa5cd2e62614424d53d32a6156a3df30e24efb857afaf6d091"
+        },
+        {
+          "src": "media/CU-V-3321/12.mp4",
+          "inicio": 526.2,
+          "fin": 550.4,
+          "primer_fotograma": 2631,
+          "fotogramas": 121,
+          "offset": 0.0,
+          "bytes": 6617973,
+          "sha256": "32d48acdd45b44a79d016816c5c2bd5b9cdf3c5ae1c377e661a1c036d6d5a4d1"
+        },
+        {
+          "src": "media/CU-V-3321/13.mp4",
+          "inicio": 550.4,
+          "fin": 600.4,
+          "primer_fotograma": 2752,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 12360047,
+          "sha256": "38a78095632ea23e1e1bbd4dbe4aba86f945e1a8fa5d028b090818a070cb5a53"
+        },
+        {
+          "src": "media/CU-V-3321/14.mp4",
+          "inicio": 600.4,
+          "fin": 650.4,
+          "primer_fotograma": 3002,
+          "fotogramas": 250,
+          "offset": 0.0,
+          "bytes": 10143760,
+          "sha256": "82526a42f5e4ee732d89fca21e46c9a3c1903d95c23447e6d013d7ea0b903b74"
+        },
+        {
+          "src": "media/CU-V-3321/15.mp4",
+          "inicio": 650.4,
+          "fin": 699.4,
+          "primer_fotograma": 3252,
+          "fotogramas": 245,
+          "offset": 0.0,
+          "bytes": 11209843,
+          "sha256": "44b4287a90fca02bce513abb9a8d744c3a9d537c9c1d777e7ee199bf1da6c37b"
+        },
+        {
+          "src": "media/CU-V-3321/16.mp4",
+          "inicio": 699.4,
+          "fin": 700.8,
+          "primer_fotograma": 3497,
+          "fotogramas": 7,
+          "offset": 0.0,
+          "bytes": 689155,
+          "sha256": "c640e7eae370c50fa6b8c1e6660fc88a004ae18272072c5e73ccfb495455311f"
+        }
+      ]
+    }
+  }
+}

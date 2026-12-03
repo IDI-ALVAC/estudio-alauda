@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "cajas": [
+    {
+      "id": "S001",
+      "carretera": "N-630",
+      "fotograma": 392,
+      "segundos_montaje": 78.4,
+      "vista": "frente",
+      "propuesta": "Posible señal de peligro",
+      "bbox": [
+        0.8088541666666667,
+        0.4222222222222222,
+        0.011979166666666667,
+        0.025694444444444443
+      ],
+      "detalle": "S001.jpg",
+      "resultado": "parcial",
+      "nota": "Fragmento del pictograma de separación de 90 m, dentro del cartel compuesto."
+    },
+    {
+      "id": "S002",
+      "carretera": "N-630",
+      "fotograma": 392,
+      "segundos_montaje": 78.4,
+      "vista": "frente",
+      "propuesta": "Posible señal circular",
+      "bbox": [
+        0.8088541666666667,
+        0.4479166666666667,
+        0.011979166666666667,
+        0.011111111111111112
+      ],
+      "detalle": "S002.jpg",
+      "resultado": "repetida",
+      "nota": "Segundo fragmento del mismo pictograma y cartel."
+    },
+    {
+      "id": "S003",
+      "carretera": "M-612",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "vista": "frente",
+      "propuesta": "Posible señal circular",
+      "bbox": [
+        0.2,
+        0.45694444444444443,
+        0.00625,
+        0.009027777777777777
+      ],
+      "detalle": "S003.jpg",
+      "resultado": "indeterminada",
+      "nota": "Perfil rojizo junto a un poste. La cara del elemento no se reconoce."
+    },
+    {
+      "id": "S004",
+      "carretera": "M-612",
+      "fotograma": 1096,
+      "segundos_montaje": 548.0,
+      "vista": "frente",
+      "propuesta": "Posible señal circular",
+      "bbox": [
+        0.6197916666666666,
+        0.46875,
+        0.021875,
+        0.02847222222222222
+      ],
+      "detalle": "S004.jpg",
+      "resultado": "correcta",
+      "nota": "Abarca la señal completa de 60 km/h."
+    },
+    {
+      "id": "S005",
+      "carretera": "M-612",
+      "fotograma": 1096,
+      "segundos_montaje": 548.0,
+      "vista": "dcha",
+      "propuesta": "Posible señal circular",
+      "bbox": [
+        0.05677083333333333,
+        0.46041666666666664,
+        0.0359375,
+        0.03611111111111111
+      ],
+      "detalle": "S005.jpg",
+      "resultado": "repetida",
+      "nota": "La misma señal de 60 km/h en una segunda vista."
+    },
+    {
+      "id": "S006",
+      "carretera": "M-612",
+      "fotograma": 1096,
+      "segundos_montaje": 548.0,
+      "vista": "dcha",
+      "propuesta": "Posible panel direccional",
+      "bbox": [
+        0.5161458333333333,
+        0.2013888888888889,
+        0.016666666666666666,
+        0.011805555555555555
+      ],
+      "detalle": "S006.jpg",
+      "resultado": "falsa",
+      "nota": "Hueco de cielo y ramas."
+    },
+    {
+      "id": "S007",
+      "carretera": "M-612",
+      "fotograma": 1461,
+      "segundos_montaje": 730.5,
+      "vista": "izq",
+      "propuesta": "Posible señal roja",
+      "bbox": [
+        0.425,
+        0.46805555555555556,
+        0.010416666666666666,
+        0.0125
+      ],
+      "detalle": "S007.jpg",
+      "resultado": "parcial",
+      "nota": "Fragmento superior de la señal de entrada prohibida."
+    },
+    {
+      "id": "S008",
+      "carretera": "M-612",
+      "fotograma": 1461,
+      "segundos_montaje": 730.5,
+      "vista": "izq",
+      "propuesta": "Posible señal circular",
+      "bbox": [
+        0.425,
+        0.48055555555555557,
+        0.010416666666666666,
+        0.0125
+      ],
+      "detalle": "S008.jpg",
+      "resultado": "repetida",
+      "nota": "Fragmento inferior de la misma señal."
+    },
+    {
+      "id": "S009",
+      "carretera": "M-612",
+      "fotograma": 1461,
+      "segundos_montaje": 730.5,
+      "vista": "izq",
+      "propuesta": "Posible panel direccional",
+      "bbox": [
+        0.6864583333333333,
+        0.5194444444444445,
+        0.06145833333333333,
+        0.011805555555555555
+      ],
+      "detalle": "S009.jpg",
+      "resultado": "falsa",
+      "nota": "Carrocería de un automóvil."
+    }
+  ],
+  "contraste_por_caja": {
+    "parcial": 2,
+    "repetida": 3,
+    "indeterminada": 1,
+    "correcta": 1,
+    "falsa": 2
+  },
+  "referencias_visuales": {
+    "correcta": 1,
+    "parcial": 2,
+    "omitida": 14
+  },
+  "uso": "Contraste limitado a las 45 vistas de los 15 fotogramas iniciales. Sin extensión de la óptica."
+}

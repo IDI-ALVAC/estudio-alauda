@@ -1,0 +1,1122 @@
+{
+  "version": 1,
+  "categoria": "Señalización",
+  "tipo": "inventario_visual_muestral",
+  "unidad": "Señal o conjunto reconocible por fotograma. Sin censo de elementos únicos.",
+  "cobertura": {
+    "N-630": {
+      "fotogramas_totales": 523,
+      "fotogramas_revisados": 9,
+      "fotogramas_prueba_optica": 5,
+      "observaciones_visuales": 9
+    },
+    "M-612": {
+      "fotogramas_totales": 1462,
+      "fotogramas_revisados": 9,
+      "fotogramas_prueba_optica": 5,
+      "observaciones_visuales": 12
+    },
+    "CU-V-3321": {
+      "fotogramas_totales": 3504,
+      "fotogramas_revisados": 13,
+      "fotogramas_prueba_optica": 5,
+      "observaciones_visuales": 7
+    }
+  },
+  "fotogramas": [
+    {
+      "carretera": "N-630",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "sha256": "e402514326ae3fe93d3a687cfc8d2c687eb00bf60234996b9ee9890b3c4a6f91",
+      "evidencia": "N-630_f00000.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "2d48da5750ad36a91f46e131f8deeca4c154e17a1dd0a41d40fac1ba7a719a6d"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "e37cdbd6179822b7e7505bbfb089e19a2f5198e39d108db8eaef24c9f4eafdc2"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "f536fb3e86dd974ad99663e389fd1d20d4add132f9194768ee63c0997891f470"
+        }
+      ],
+      "sha256_evidencia": "a69adfd3d1eea130ef9a42dca87328c00664ce70df5c255b5b732ce82050caa1"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 130,
+      "segundos_montaje": 26.0,
+      "sha256": "28137b53bc5fb69d40c7259622ea919aa27ffffdbdfd3afc4abfe544c7627bb9",
+      "evidencia": "N-630_f00130.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "57403f6a12cc644a725e40de3bf8590517be048380959bc8b2120b3609e273e7"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "0a94d3fabb59977bbb7beb14f66d84f10c82ffa3288d16e43a8c7ee4f6ef87ef"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "8092cad369c54f45351f48c3020354fa259127d7e41c9a21a7a9ad154a68267f"
+        }
+      ],
+      "sha256_evidencia": "231cd83deb8ed655caf28149c7e2dc9913f48e0ef5bda083b9885ea2d77703dc"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 261,
+      "segundos_montaje": 52.2,
+      "sha256": "08ee1faa62024c1ec77aef27c942eafabc86b3e06e1c0024c609f8b47a28de46",
+      "evidencia": "N-630_f00261.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "c648f018dbaecf15a91e75b03defe9cebc721192b2f3632d7726392777d73cf1"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "b07047e8db5c8e0a09680e44395d79d4bf96022fcebfa245d4af010d1603fcea"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "59608adc3f38a298a8309fa961771d393e2fa2e34e12a00f60d735c941650ec9"
+        }
+      ],
+      "sha256_evidencia": "91450bc9ed878e2e5b9ea8d13bc51389daed037db94879b5496da0ab372271a3"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 392,
+      "segundos_montaje": 78.4,
+      "sha256": "1a6c0e854dca22d24994ad51842d6105572f171f083d6c758732f910c8c6baba",
+      "evidencia": "N-630_f00392.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "7db6ccb2ec12b7995ed08150b6acddd6c1517683621f78b236eb8a3eebce750f"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "7be4764e6c66982e200db482b69402195f582dbe703330769c689702f9dbb9c9"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "8ecf0019025ea9fe3f340242c3db03a5336cc2e717a5edc20b54dc407ec66352"
+        }
+      ],
+      "sha256_evidencia": "8014a387289deeaa7d7f625a8d22fbce89ac8e0f8cf165394ba8286e1e453760"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 522,
+      "segundos_montaje": 104.4,
+      "sha256": "fc626e71feb2d1fc72e8b1e10fdd25da498f09f6d4d96167c7a35d57f8ed0557",
+      "evidencia": "N-630_f00522.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "320958603617914a1406f40e509545b6b2956f247efb1ba1d1feed7a5fec0045"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "d6716514b831c077d055315f85d16cb7ccd2e4ff1847e523f9ba1b7bc5b04a61"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "ec5910b5ed38ac7a60ca93dd0846df5ccc3914b1e79c61d71d7541aa24a7b219"
+        }
+      ],
+      "sha256_evidencia": "c28278847c9e694ffaab4f04eafca2aab6a6113421b7ab43903bd318acf64eef"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "sha256": "233f526ff408df1a80e803e5763fac890498a39bd4de3be04f0d1741a96df830",
+      "evidencia": "M-612_f00000.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "0187d18be64902b9c313b5cedf503e2d6cc1a0cdc461af9c5369fe70d4d60749"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "2c5316b2b15d4a81542ec7729d0a7b7be55dd80d4f4fb6f79ed3631db78d70ba"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "1f6e1071ded13c4c89924b0c8da092ee4c3f1cc503607addf243a776467669ac"
+        }
+      ],
+      "sha256_evidencia": "3e76cfaf75cc3bbe15f9bbef2327b240cfa062d60537e4135c88fe5c01e188ed"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 365,
+      "segundos_montaje": 182.5,
+      "sha256": "bcb5226c29c1c08f678d83440bb7312dd192fbd17d7bdf6620754d6e5a458ae0",
+      "evidencia": "M-612_f00365.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "1a0954b64f712ec5d0adc4cf7ea799855589c8f74ca02eac0718fe2d826397e9"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "032fd1d8f3042153e5cf6c23d165732510751f898f4958b11629700faa3d6517"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "1903cd9cab4a27e820200112df6c5dbbc05448861e96cac33986e44192917dc5"
+        }
+      ],
+      "sha256_evidencia": "b5c6c5f34d496355e5c23c5eb65cbc4d36912d0a458ef64492331dbe7ba9eb37"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 730,
+      "segundos_montaje": 365.0,
+      "sha256": "990953f312f975732eedfdf6f94c87d0b722f1cccfc695f59e114d31c1d472fa",
+      "evidencia": "M-612_f00730.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "2e8926595219218827ca5fc66896e02684af7a3c1b3d11d206b12b6ad5d31557"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "7f98a3c3a38dd1b691891afa4a82e2c6c9977b77da14c3b252a1efccbf24be07"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "a417fa82005e0f531dbc6f9e2d49983b0f09942dcd738f50a315654b954946e3"
+        }
+      ],
+      "sha256_evidencia": "0d8aafbb15f2048aea731b74cd33408c6c674d956e3a70956970034eae6a6511"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1096,
+      "segundos_montaje": 548.0,
+      "sha256": "8243818b6d3e4b5f30e86ab3386bede66575d7d97077384c169cd67e85000194",
+      "evidencia": "M-612_f01096.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "7fe1341575864452eb55b5b8118a4a6ea7a44bd612917d14bb7d187db6dc3f5a"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "127b7421d974f72ef9d341a17611cfa2db99eeaa5ba87858ddd4faf9974094eb"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "f5c3732c781b3b4c2caf5d1bd31540b6233fa04bc1b06fb2997963d1e18045e0"
+        }
+      ],
+      "sha256_evidencia": "8f79d351d99c3caac6d9c28a430095bf3b8b9e1463f6646162372c8f055e228f"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1461,
+      "segundos_montaje": 730.5,
+      "sha256": "41546cf1a751094392ca218d47b51bedcc0b074821e1c4ce4008bb6f209ffed8",
+      "evidencia": "M-612_f01461.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "3ae7a97565271d97119558862156ac620b13283084d6cd5f930bcfeeda98964e"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "a160f6261b1c40acfb1079add9253b55e1bf058207dd0773a3bf137f0a1e15d5"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "65cf304e014ab6ba0aacca13a5cbe9c70ffe518a79fa9837ff8b55afae5c5662"
+        }
+      ],
+      "sha256_evidencia": "13a577ad6e4fb69344dd1875cf38ff3ffccda5832558fdaff148c5fb15331edf"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "sha256": "9865ff25d03e64fa2cbcb7f87089c2310a3eeb55394ae7f788c4d82048b3094f",
+      "evidencia": "CU-V-3321_f00000.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "9a4c40835fc80999790668e957e1770c2a4d2ef331c70b80c2cf2ddb910e374b"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "ded4d54d2ac99bcdca8c1d93a4dfbf5040a929a4dbfd8e59b12efac20a03b01d"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "25a82b1afc8472f47989144e29ca2af3993144764dce9bd3b6f305a685bec2f4"
+        }
+      ],
+      "sha256_evidencia": "2bd76aad6bf5dbb233511cef3fd449bda0238e4b0828a0d90e6de023c966ab39"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 876,
+      "segundos_montaje": 175.2,
+      "sha256": "2fc152e5415cf952603b584da81baca8e8918bd4751e19afb5d08ae0768ea8a1",
+      "evidencia": "CU-V-3321_f00876.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "2d961e9ba9a7d19f622a592aa330392c1a29bf928a482d7831ab16f09265ec74"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "1874c9c7acc223bdb70c946e10fbf8b433a0c819016860ab02834577e598d657"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "28d13dcecec5fbf0f14e675d1280dd22557ac9a06d554b89ede89e69bdfbd926"
+        }
+      ],
+      "sha256_evidencia": "bcd1e37bf9f13ec52155b51ba86dd71581c533f241e8ad49130354db13b37716"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 1752,
+      "segundos_montaje": 350.4,
+      "sha256": "b83fee3277ac8c22bfad290cc3ba39ce4b5683c4c76135e0ab08349f68103ff8",
+      "evidencia": "CU-V-3321_f01752.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "6d81d37f421fd20c3cfac773c33af4f5703071aa269ee9a777116b8356add98a"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "1a78b590fd16c2655a097ca070f87544e93f293bd516ed2fd0451851de2b11aa"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "c4f7680b1ff50104e3bbac9e1606cdedccc4265cf10b87f1859de0361b387c61"
+        }
+      ],
+      "sha256_evidencia": "e199d3bae9e4dce8cdaba05348c252c7e91bf19c4b2a26bbf95bdb6268c5d3e3"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 2627,
+      "segundos_montaje": 525.4,
+      "sha256": "d73f21d0f76bed1c149095b92ae05c5281644eac706ae051747a068510a969e8",
+      "evidencia": "CU-V-3321_f02627.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "45b3ce7424f5ecb837680ac148b11711a3e1fe93ae40b56da9e14b54f926c808"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "46b672bbd5bda4ee22804e2163555117e3a9753672c6c5b94d91a4202d99074b"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "5a432743ff988e8b112a6e5f69c3402849e2102bc0cd80282c8ae9a917f23122"
+        }
+      ],
+      "sha256_evidencia": "5c4601809a21cf68f7f55c82c5d66329a401ab26e22b72f3a3852ce16d2422ce"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3503,
+      "segundos_montaje": 700.6,
+      "sha256": "ef67c93b09f7c0c5bf7eb3af896033c8ee4b1534e8dcc0a631324167509ba27b",
+      "evidencia": "CU-V-3321_f03503.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "b87890044eb7bbb372f8c80fc1f9cf0642cc48c3cae9f6f68a80c31d1f79ef88"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "fa7698e5a3901d4599c3c1620c7c29facc51ad758bef6e4b2391ea2ca31857ae"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "a8240ba93012b7034c3f06810718984ca30d35e23cf42218d5836a83aabb5b29"
+        }
+      ],
+      "sha256_evidencia": "a6c4b07c73a4b746af42507ed70b24988b4d50c6b6c74b7092ee3a0714bec898"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 65,
+      "segundos_montaje": 13.0,
+      "sha256": "fb88af5150b66769594ac931052bab1db60f2588190fb02b50e5cb8b6c6770b7",
+      "evidencia": "N-630_f00065.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "ce0a0ecdc09f57b73b78757002bb3c0d14a406ee2f202f5a3ce149718d8b9e97"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "43f3736d1b535895ad713a6234f25a55d0623421872a5b501d6850dad0b64816"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "eb5c7fbf7ac1016aafc0515cf881e5d34db2396a2e58b215a5dce25c0accc9c3"
+        }
+      ],
+      "sha256_evidencia": "3493edb97a4bbd1360f4707cbb90c3d6d241cb604f70b838dc922526d4bd8cee"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 195,
+      "segundos_montaje": 39.0,
+      "sha256": "464b3bb35ab09e9a535d7f7c5078fde95937b307c56db224ad5670e77f796626",
+      "evidencia": "N-630_f00195.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "1bc3bd1d9be817be9a2d4613ff04a6f91b321749601540200aac092c5501db98"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "f69ac3dbc2559024ba3dc5734b0b7324a8672b49e9e1a964059f72e7731acad3"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "c8bee9b69ad437ca0c33f886e61e8c6011ede1b4e8b4f016f60de0a32a22a013"
+        }
+      ],
+      "sha256_evidencia": "91ae08a5b077cc3e2f963050491a4e0b634f73252874b78246fe89f032d83675"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 325,
+      "segundos_montaje": 65.0,
+      "sha256": "1c485cd182dd2075ca070aa115cb8783ee054b7efd7f76fada8cf079901753e2",
+      "evidencia": "N-630_f00325.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "ed688beab1749f25785705cfb67f48ce85e25221386bfde15516ddfb555e6385"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "a493e5258f1634ce33b8f70ca2990c15dc5df6acb7acc19151c46634123c9251"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "724bf2e2f135e6ea8bc2ebdd3301ed156bc0b45eba3371fcfbe841bba391910c"
+        }
+      ],
+      "sha256_evidencia": "9280dfaac882f9a1c81deb33dca4b4c41177e58867a246ca2a5985938caa0480"
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 455,
+      "segundos_montaje": 91.0,
+      "sha256": "3242a39a36012450f757a64511aac85326af9d75d3e09ade80716a054a097555",
+      "evidencia": "N-630_f00455.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "7c656da871a80b6cdc233785b77dcecbbddcad964df6a212e6fd721791b32760"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "c6b44e1f185fa351986cbf875995546c3eadb3ad50ad9319c5852f4cbc17ec7b"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "afca49dc6b290c1384cd9f5f61fc94375c52456399683317b8b4fb5bafa4a58f"
+        }
+      ],
+      "sha256_evidencia": "c20cd22636ae0be4c447e20f4978daa38546f0169a5323ca9c7aa20d53da21e6"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 185,
+      "segundos_montaje": 92.5,
+      "sha256": "76d303ab5c6f46b6b9c9316fa3a2ab8758ec3ea0c44d9c4d9c9fdcf154e6ecf6",
+      "evidencia": "M-612_f00185.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "d25f2a52a23ed9208ed9fba27a47adb6f0e54dfee79bdeb9b04c5ea32f9db138"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "57f68325b608d634e34be513d6c6660775aa388155635c24a1021c53d71e1fa9"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "c333f7b1fb2f37f36380a36be0a1e1c4f68fd5b78a683b2469190248fb662a9a"
+        }
+      ],
+      "sha256_evidencia": "1c2e929c333b16a37c0514b45f9cab53df028a14d978d225a585ef813fcb1c1d"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 550,
+      "segundos_montaje": 275.0,
+      "sha256": "b86ee19606123b011e1e7c41b8c2b40822b682bf21a76135e07234bfea04a6aa",
+      "evidencia": "M-612_f00550.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "758c83acfedc47cb5431fdacff9420d29349cf469a8c29df318a60656638e2c1"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "ef66e5c135202c44da57c0d5bc8e1fd66013fba095aa556ce37100e98ceb98f5"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "a920eb98c2d41027f08e0c5ba76e59485eb8fe26e09b5b2fe63d8f8fb7a7b9e7"
+        }
+      ],
+      "sha256_evidencia": "765796a59d90b85d80624f223f6d98ba1e223f3ad47fdeebe82a4bac929bb12e"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 915,
+      "segundos_montaje": 457.5,
+      "sha256": "bf9190463ca497658b7de1644234f608bad9109cca3a93224850a140f7efbf84",
+      "evidencia": "M-612_f00915.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "f8a672a46c39effc0bf94cf9d851238c60b100fe1df9244094ca9fd497b5b998"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "5b3257df51bb0fa2f2d0725c872101415bb49d34f1afd88de57729bec6446494"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "10e6809264e4c55f9fcf3a988984f9c38e8414ea42bc3eda67cdcb5cbb8cf717"
+        }
+      ],
+      "sha256_evidencia": "0eb832c9e2ef215b93551a73d14dbee0674ef4aed0636567dfa95547ecb76087"
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1280,
+      "segundos_montaje": 640.0,
+      "sha256": "25049ab2c2979ef16c8c76032a03319777b98d678007886e5bfa81b099e938d8",
+      "evidencia": "M-612_f01280.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "353b69184131d4b1012101a6cd281f39bdc1205a27718e47605bca2122cdb98d"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "36133dda5db38dcba375e457fc94dcde40206b4065c7358f7d2ae6e81e917af9"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "093d37fcb94a763ae8ac51b59ba112f6719dc87ad44dcfb3b7bbcf0e0aae9668"
+        }
+      ],
+      "sha256_evidencia": "e59ea8ff93b7e5a290521bfba1c74637202185d546053512a5a47c87a7045189"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 440,
+      "segundos_montaje": 88.0,
+      "sha256": "b3d0e171ad9963258719c9d82aaa5917122c0e472f7a6913c0a083da763fedde",
+      "evidencia": "CU-V-3321_f00440.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "ce1d67597cb08f13fd6240667baa7ceb4045026163791ccde9ced29c061c95b8"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "38dce1b4d0999309297c7f4eb97300012a5dab67436881fcb16fb22fe13f66c9"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "41989883d404336ce55cdbc51f5c69772e4ed06702255cfc7094ae29d42309ae"
+        }
+      ],
+      "sha256_evidencia": "56f4c314ba3093ac283c6a8c303975c32eb4f01ce09f4a653f8c39648bcbad71"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 1315,
+      "segundos_montaje": 263.0,
+      "sha256": "02b3e8efa82ab29acb3ca9cb0419547f507460ebca4bad4dd854a8b3ea494901",
+      "evidencia": "CU-V-3321_f01315.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "5f9f801efa4b5a467601d8b222626e33dbd667d8892e99e35ae5eec761a6b8a9"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "f28159de43a5393f13a77d557658b5bb4b67d1f565666b48394887d59a0aa637"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "ebc653ec245ee0453d9362958711bfbecfa03772675e22c5931ac8b9d0293be4"
+        }
+      ],
+      "sha256_evidencia": "f0d302f2f60a33dd694ac74aaeb4b8ad06417cb40d4b93af20589f08e310589f"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 2190,
+      "segundos_montaje": 438.0,
+      "sha256": "3b2944bb98816867bae4c06682eb12d238dbddb95b4e1f59bf71ccb6313503f2",
+      "evidencia": "CU-V-3321_f02190.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "ef5fec4c9b307ccc192c640994e16a7b05abb0a868d0429bee426eedf65219e4"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "c786eda5cfcb7d0074370b64bccfdd5057d5a4cf64f0e3b3e07932277a92daac"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "7ef77da71507b09a9df9792e74f295800c83f534a75ba7ec860a168af62d8aa3"
+        }
+      ],
+      "sha256_evidencia": "7b048c0c27cfce28ed6275da8cab778ec7c78d86023935bda37ce69b5319aa08"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3065,
+      "segundos_montaje": 613.0,
+      "sha256": "291a6da49514e36b6fbbf3ffbc2c3603b188edf176b183865d97e28772c2a87b",
+      "evidencia": "CU-V-3321_f03065.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "2919d86f58cb005cb7ff87e754951cdd59a2707e0653a4cf98231fd5695e6606"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "80ac643b1c0e46a778a260ad19b565f9cbfd59ec65de1ca8113ffb1b345e4995"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "34bfc44937f392ebb5b8cf3842bf19a6b047ba1a685a07d03a2dc2d57141f866"
+        }
+      ],
+      "sha256_evidencia": "efeef86c92e2c9ec6b4bf95af62884d69539c99145666d5ef12296e7f526b019"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3270,
+      "segundos_montaje": 654.0,
+      "sha256": "7a22fa63a8102722c8ab48e5721c313878a4c0bfa287f20e8d2320490bb29623",
+      "evidencia": "CU-V-3321_f03270.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "f434b69e7e0b5ddc1d58ddcb67527586908d3a53ffa6b7171d671c4d144d8f20"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "5d9a438ecc28015fe6cade6404365f86c864c9cfd5707402ccb2e83d20a8e2b5"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "06e544bbd83fb5e02b40a9f867f76545f3af29706a4ececbc0f1549f59442c81"
+        }
+      ],
+      "sha256_evidencia": "9624c3f5bdff449f79aa671f5595d7736d8abee24722e41eead6b57fda82e225"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3320,
+      "segundos_montaje": 664.0,
+      "sha256": "5104ac3d38e5e453c78690a01b750301fb05fd5bbfa569735400177581a013ce",
+      "evidencia": "CU-V-3321_f03320.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "4e5dc171555dc1471b3b65647a702674c734fd3e97ebfe9e77044fcadd75898e"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "5f9c9696879ce3445c6cefd95d6890a670880e13a7a40a447421536094e928ad"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "6a1efcc7e23834372058da50aba6e490be4be92dc7132025a9b7a6cd09e074e6"
+        }
+      ],
+      "sha256_evidencia": "df27fce19ac543e54231b6dfad116cc86210cf366224bf45ee1cc3211daa5f29"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3360,
+      "segundos_montaje": 672.0,
+      "sha256": "0e194af7f59627b986d103a47176ce9be7032b266260451dff1d4712f3b30977",
+      "evidencia": "CU-V-3321_f03360.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "d3de2420d01f62a53fd0aa87b50c7f3736bc2cc8438fbb73f7c2ee88b7d18fb0"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "36f1d0c1f505c30b5b12440c5a00c00946d29800d28f0edc905430a466000a1c"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "1f8b40b765d7a2189035101d4914d4f110957c0f8bc761f1c741500c0074e84f"
+        }
+      ],
+      "sha256_evidencia": "3d0ca92fdb24af423096a2c3d164eea6bb99d97ff2b79145f2a5ae7be8e95cde"
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3425,
+      "segundos_montaje": 685.0,
+      "sha256": "1d9137b10ac01f5d377d89079d2dfd733d42eff984850c83effc447e179aba5f",
+      "evidencia": "CU-V-3321_f03425.jpg",
+      "vistas": [
+        {
+          "vista": "frente",
+          "yaw": 0.0,
+          "sha256_pixeles_bgr": "16f28e04d21c7227bde240786165cf496a1126dee8e092b2376ccffeff0d8694"
+        },
+        {
+          "vista": "izq",
+          "yaw": -55.0,
+          "sha256_pixeles_bgr": "ad646850d1354ed7af3880d8b550beb11f3bd6f866226287fb3e04322f489b0a"
+        },
+        {
+          "vista": "dcha",
+          "yaw": 55.0,
+          "sha256_pixeles_bgr": "0ab8998ccc0893b5699fdfa5145f34b0a785a343835d5e2b8e6d1cdb80975fc5"
+        }
+      ],
+      "sha256_evidencia": "082d93bd2aa70f606b612da9a194dfe984cb6ad4a7cdf31e202350a965bc58b3"
+    }
+  ],
+  "items": [
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "evidencia": "CU-V-3321_f00000.jpg",
+      "vista": "izq",
+      "descripcion": "Grupo de carteles de orientación en el cruce.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "evidencia": "CU-V-3321_f00000.jpg",
+      "vista": "dcha",
+      "descripcion": "Prohibición de adelantar en el margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 1752,
+      "segundos_montaje": 350.4,
+      "evidencia": "CU-V-3321_f01752.jpg",
+      "vista": "dcha",
+      "descripcion": "Fin de prohibición de adelantar en el margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3320,
+      "segundos_montaje": 664.0,
+      "evidencia": "CU-V-3321_f03320.jpg",
+      "vista": "frente",
+      "descripcion": "Prohibición de adelantar en el margen derecho junto al acceso.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3360,
+      "segundos_montaje": 672.0,
+      "evidencia": "CU-V-3321_f03360.jpg",
+      "vista": "frente",
+      "descripcion": "Señal circular clara con bandas diagonales, entre la vegetación del margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3425,
+      "segundos_montaje": 685.0,
+      "evidencia": "CU-V-3321_f03425.jpg",
+      "vista": "frente",
+      "descripcion": "Límite de velocidad de 50 km/h en el margen derecho, antes de la población.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "CU-V-3321",
+      "fotograma": 3503,
+      "segundos_montaje": 700.6,
+      "evidencia": "CU-V-3321_f03503.jpg",
+      "vista": "frente",
+      "descripcion": "Grupo de carteles de orientación a la izquierda de la intersección.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "evidencia": "M-612_f00000.jpg",
+      "vista": "frente",
+      "descripcion": "Semáforo elevado, en verde en la imagen.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "evidencia": "M-612_f00000.jpg",
+      "vista": "izq",
+      "descripcion": "Señal circular azul junto a la isleta.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 0,
+      "segundos_montaje": 0.0,
+      "evidencia": "M-612_f00000.jpg",
+      "vista": "dcha",
+      "descripcion": "Señal triangular parcialmente oculta por ramas.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 185,
+      "segundos_montaje": 92.5,
+      "evidencia": "M-612_f00185.jpg",
+      "vista": "frente",
+      "descripcion": "Panel rectangular con símbolo circular de orla roja, cifra sin lectura.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 185,
+      "segundos_montaje": 92.5,
+      "evidencia": "M-612_f00185.jpg",
+      "vista": "dcha",
+      "descripcion": "Cartel de orientación en forma de flecha blanca, texto sin lectura.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 365,
+      "segundos_montaje": 182.5,
+      "evidencia": "M-612_f00365.jpg",
+      "vista": "frente",
+      "descripcion": "Señal circular de orla roja parcialmente oculta por vegetación.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1096,
+      "segundos_montaje": 548.0,
+      "evidencia": "M-612_f01096.jpg",
+      "vista": "frente",
+      "descripcion": "Límite de velocidad de 60 km/h, margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "correcta",
+      "candidatos": [
+        "S004",
+        "S005"
+      ]
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1096,
+      "segundos_montaje": 548.0,
+      "evidencia": "M-612_f01096.jpg",
+      "vista": "frente",
+      "descripcion": "Señal triangular de peligro al fondo, margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1280,
+      "segundos_montaje": 640.0,
+      "evidencia": "M-612_f01280.jpg",
+      "vista": "frente",
+      "descripcion": "Semáforo elevado, en verde en la imagen.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1280,
+      "segundos_montaje": 640.0,
+      "evidencia": "M-612_f01280.jpg",
+      "vista": "frente",
+      "descripcion": "Panel azul elevado con pictograma de paso de peatones.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1461,
+      "segundos_montaje": 730.5,
+      "evidencia": "M-612_f01461.jpg",
+      "vista": "izq",
+      "descripcion": "Entrada prohibida en el ramal izquierdo de la glorieta.",
+      "estado": "verificado_visual",
+      "contraste_optico": "parcial",
+      "candidatos": [
+        "S007",
+        "S008"
+      ]
+    },
+    {
+      "carretera": "M-612",
+      "fotograma": 1461,
+      "segundos_montaje": 730.5,
+      "evidencia": "M-612_f01461.jpg",
+      "vista": "frente",
+      "descripcion": "Dos señales azules de circulación obligatoria juntas en la glorieta.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 65,
+      "segundos_montaje": 13.0,
+      "evidencia": "N-630_f00065.jpg",
+      "vista": "frente",
+      "descripcion": "Señal circular con orla roja en el margen izquierdo.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 65,
+      "segundos_montaje": 13.0,
+      "evidencia": "N-630_f00065.jpg",
+      "vista": "frente",
+      "descripcion": "Señal circular con orla roja en el margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 130,
+      "segundos_montaje": 26.0,
+      "evidencia": "N-630_f00130.jpg",
+      "vista": "izq",
+      "descripcion": "Peligro por hielo o nieve con placa complementaria, margen izquierdo.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 130,
+      "segundos_montaje": 26.0,
+      "evidencia": "N-630_f00130.jpg",
+      "vista": "dcha",
+      "descripcion": "Peligro por hielo o nieve con placa complementaria, margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 325,
+      "segundos_montaje": 65.0,
+      "evidencia": "N-630_f00325.jpg",
+      "vista": "izq",
+      "descripcion": "Peligro por hielo o nieve con placa complementaria, margen izquierdo.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 325,
+      "segundos_montaje": 65.0,
+      "evidencia": "N-630_f00325.jpg",
+      "vista": "dcha",
+      "descripcion": "Peligro por hielo o nieve con placa de 800 m, margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "no_evaluada",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 392,
+      "segundos_montaje": 78.4,
+      "evidencia": "N-630_f00392.jpg",
+      "vista": "frente",
+      "descripcion": "Cartel del túnel de Villanueva de la Tercia: longitud 85 m, límite 70 y separación 90 m.",
+      "estado": "verificado_visual",
+      "contraste_optico": "parcial",
+      "candidatos": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 392,
+      "segundos_montaje": 78.4,
+      "evidencia": "N-630_f00392.jpg",
+      "vista": "izq",
+      "descripcion": "Panel azul con pictograma de túnel en el margen izquierdo.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    },
+    {
+      "carretera": "N-630",
+      "fotograma": 392,
+      "segundos_montaje": 78.4,
+      "evidencia": "N-630_f00392.jpg",
+      "vista": "frente",
+      "descripcion": "Panel azul con pictograma de túnel en el margen derecho.",
+      "estado": "verificado_visual",
+      "contraste_optico": "omitida",
+      "candidatos": []
+    }
+  ]
+}
