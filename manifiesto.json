@@ -5,7 +5,6 @@
   "carreteras": [
     {
       "rotulo": "M-612 · PK sin confirmar",
-      "sha_original": "1eef4b577008b475367e6558167f5d2848542a56a891d36bdf1d891e75975682",
       "capitulos": 19,
       "fps": 2,
       "fotografias": 1462,
@@ -61,7 +60,6 @@
     },
     {
       "rotulo": "N-630 · PK 93+620–95+725",
-      "sha_original": "de8456b5a1af4e8f38c9e788f7e9eb73bb876660eba4842d8354fdbf60ddec78",
       "capitulos": 3,
       "fps": 5,
       "fotografias": 523,
@@ -134,7 +132,6 @@
     },
     {
       "rotulo": "CU-V-3321 · PK sin confirmar en fotos · PK 0+002–11+007 en planta",
-      "sha_original": "76a5cc83dfa193a4ca8f3c71baf0350d65e27029480f18bf733a2cc0d9221c65",
       "capitulos": 16,
       "fps": 5,
       "fotografias": 3504,
@@ -246,10 +243,11 @@
     "posiciones": "CSV del proveedor, una fila por fotografía en M-612 y N-630",
     "cuenca": "Vídeo y planta independientes",
     "terreno": "IGN/CNIG · MDT5 y ortofoto PNOA",
-    "audio": "Los tres montajes proceden de fotografías y carecen de audio de cámara."
+    "audio": "Los tres montajes proceden de fotografías y carecen de audio de cámara.",
+    "locucion": "Comentario personal grabado por la persona y conservado en su navegador."
   },
-  "base_git": "e3972f6055761c7868651edceae63a78ea3463ae",
-  "sha256_manifiesto_base": "46baf063057c799d461d1f9328072e148a1087d1cd70eb35d54a893a99449294",
+  "base_git": "40c196d62d2e61ccc8337f61b27b241081901b3e",
+  "sha256_manifiesto_base": "88d755e4d1ed79a0c54a279ac54d5d16b5b4ac5fa37fd8ab7862e4b8a7d7efa8",
   "archivos": [
     {
       "ruta": ".gitattributes",
@@ -273,8 +271,8 @@
     },
     {
       "ruta": "alauda-estudio.js",
-      "bytes": 11044,
-      "sha256": "bc71a8cf6172e8d7851e77d0ec42b0db25f39da0fae07ea43e115be06730b900"
+      "bytes": 11053,
+      "sha256": "6018fdbf9e3ee2a89730462b29a63b825b60757ac08a70fbb91bda5592fb5767"
     },
     {
       "ruta": "alauda-panorama.js",
@@ -9168,8 +9166,8 @@
     },
     {
       "ruta": "index.html",
-      "bytes": 144321,
-      "sha256": "37fbafb0ae4ad83addc0b9eff99a6359e7477439a8e93ef441d2486e7be20fbf"
+      "bytes": 144360,
+      "sha256": "4647c2e835fe23825df1a09e70eba6dfd4a549bc73b90be30db1a00acd1aaecc"
     },
     {
       "ruta": "informe-estado.js",
@@ -9925,6 +9923,11 @@
       "ruta": "vision-tracking.js",
       "bytes": 32512,
       "sha256": "4f8448c7fbd85b48bd419c5cab76a48fda1f1077d6e53da6646aecc6b19e0a11"
+    },
+    {
+      "ruta": "voz-personal.js",
+      "bytes": 19632,
+      "sha256": "96b31157d7ac1ddfbba4978e7639e01f05234f6efb2c471486665fe9321ba3f9"
     }
   ]
 }

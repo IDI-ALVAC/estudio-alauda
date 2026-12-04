@@ -168,11 +168,10 @@
         id('study-compare-views').onclick=()=>{toggleStudyVideo(true);gemelo();pnoa();ordenarVentanasEstudio();};
         generateReport=informe;
         if(!window.AlaudaEscritorio){
-            const nota=document.createElement('p');nota.className='sec-hint';
-            nota.textContent='Las tres series son montajes de fotografías sin audio de cámara. La grabación de comentarios se conserva en el escritorio.';
             const caja=id('transcript-box');
-            for(const hijo of caja.children)hijo.hidden=true;
-            caja.prepend(nota);
+            const nota=caja.querySelector('.sec-hint'), botonVoz=id('study-locucion');
+            nota.textContent='Las series fotográficas carecen de audio de cámara. Puedes grabar un comentario personal y volver a escucharlo en este navegador.';
+            for(const hijo of caja.children)hijo.hidden=hijo!==nota && hijo!==botonVoz;
         }
     }
     window.AlaudaEstudio={gemelo,pnoa,informe,cerrar};
