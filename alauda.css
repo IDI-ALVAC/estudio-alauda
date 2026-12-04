@@ -1,0 +1,11 @@
+.alauda-origen { font:inherit;font-weight:bold;color:inherit;background:transparent;border:0;padding:0;cursor:pointer }
+.alauda-panel { display:flex;flex-direction:column;position:absolute;inset:auto 10px 10px auto;width:min(760px,94%);height:min(78%,740px);background:var(--bg1);color:var(--text1);border:1px solid var(--border);border-radius:8px;z-index:1260;overflow:hidden }
+.alauda-panel>header { display:flex;align-items:center;gap:6px;min-height:32px;padding:4px 8px;cursor:move;background:var(--bg2) }
+.alauda-panel>.sec-hint {margin:4px 8px}
+#alauda-gemelo-vista {min-height:0;overflow:auto;flex:1}
+#rw-body:has(iframe) {display:flex;flex-direction:column}
+#rw-body>iframe,.alauda-panel>iframe {flex:1;min-height:180px;width:100%;border:0;background:white}
+#photo-viewer:has(#pv-pano canvas) {flex-direction:column}
+#photo-viewer #pv-pano {min-width:0;min-height:80px;flex:1 1 auto}
+#photo-viewer #pv-bar,#photo-viewer #pv-nav {flex:0 0 auto}
+

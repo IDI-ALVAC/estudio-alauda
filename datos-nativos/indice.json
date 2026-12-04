@@ -1,0 +1,191 @@
+{
+  "M-612": {
+    "fuente_sha256": "1eef4b577008b475367e6558167f5d2848542a56a891d36bdf1d891e75975682",
+    "recurso": "datos-nativos/M-612.json.gz",
+    "sha256": "83b478d35a2d3c6b722889db43edaab7aeb981ee9f13d209da48b60f86db008b",
+    "figuras": 1770,
+    "indice_sha256": "f7a8cfe803c39db72f3ca214b9d80440a7907260b3c047b8187c19633263592e",
+    "dimensiones": [
+      8192,
+      4096
+    ],
+    "review_points": [
+      {
+        "id": "alauda-f0",
+        "frame": 0,
+        "t": 0.0,
+        "title": "Fotograma 0 · lectura visual",
+        "note": "Semáforo visible junto al cruce. Cebreado junto a la isleta y líneas de separación de carril.",
+        "image_url": "analisis/M-612_f00000.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f365",
+        "frame": 365,
+        "t": 182.5,
+        "title": "Fotograma 365 · lectura visual",
+        "note": "Se aprecia una señal circular de borde rojo. Eje discontinuo y bordes blancos. Barreras metálicas a los lados de la calzada.",
+        "image_url": "analisis/M-612_f00365.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f730",
+        "frame": 730,
+        "t": 365.0,
+        "title": "Fotograma 730 · lectura visual",
+        "note": "Línea longitudinal de eje y marcas de borde en curva. Barrera metálica, hitos de arista y panel direccional.",
+        "image_url": "analisis/M-612_f00730.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f1096",
+        "frame": 1096,
+        "t": 548.0,
+        "title": "Fotograma 1096 · lectura visual",
+        "note": "Señal circular con orla roja al margen derecho. Eje y bordes blancos continuos en primer plano. Hitos blancos y negros a ambos lados.",
+        "image_url": "analisis/M-612_f01096.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f1461",
+        "frame": 1461,
+        "t": 730.5,
+        "title": "Fotograma 1461 · lectura visual",
+        "note": "Cartel de orientación junto a la glorieta. Paso de peatones visible justo delante del vehículo.",
+        "image_url": "analisis/M-612_f01461.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      }
+    ]
+  },
+  "N-630": {
+    "fuente_sha256": "de8456b5a1af4e8f38c9e788f7e9eb73bb876660eba4842d8354fdbf60ddec78",
+    "recurso": "datos-nativos/N-630.json.gz",
+    "sha256": "ab41c5cf6fbde53120116ee04e6398453b2c98bba7f9232e4556305af9a42ff4",
+    "figuras": 593,
+    "indice_sha256": "f7a8cfe803c39db72f3ca214b9d80440a7907260b3c047b8187c19633263592e",
+    "dimensiones": [
+      8192,
+      4096
+    ],
+    "review_points": [
+      {
+        "id": "alauda-f0",
+        "frame": 0,
+        "t": 0.0,
+        "title": "Fotograma 0 · lectura visual",
+        "note": "Eje discontinuo y líneas blancas de borde. Barrera metálica y jalones altos en los márgenes.",
+        "image_url": "analisis/N-630_f00000.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f130",
+        "frame": 130,
+        "t": 26.0,
+        "title": "Fotograma 130 · lectura visual",
+        "note": "Dos señales triangulares de peligro, una en cada margen, con placa complementaria. Líneas blancas longitudinales de eje y borde. Barrera metálica y jalón junto al margen derecho.",
+        "image_url": "analisis/N-630_f00130.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f261",
+        "frame": 261,
+        "t": 52.2,
+        "title": "Fotograma 261 · lectura visual",
+        "note": "Se aprecian dos trazos de eje contiguos y los bordes de la calzada. Paneles direccionales azules y blancos ante la curva.",
+        "image_url": "analisis/N-630_f00261.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f392",
+        "frame": 392,
+        "t": 78.4,
+        "title": "Fotograma 392 · lectura visual",
+        "note": "Cartel previo al túnel con pictogramas, uno de ellos con el número 70. Eje y líneas de borde. Barrera metálica y jalones.",
+        "image_url": "analisis/N-630_f00392.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f522",
+        "frame": 522,
+        "t": 104.4,
+        "title": "Fotograma 522 · lectura visual",
+        "note": "Paneles azules cuadrados con el número 80. Eje discontinuo y líneas de borde. Jalones altos junto a la calzada.",
+        "image_url": "analisis/N-630_f00522.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      }
+    ]
+  },
+  "CU-V-3321": {
+    "fuente_sha256": "76a5cc83dfa193a4ca8f3c71baf0350d65e27029480f18bf733a2cc0d9221c65",
+    "recurso": "datos-nativos/CU-V-3321.json.gz",
+    "sha256": "98b13128192bbc709133a39804c7389a447da8f6808b71412c0ae55baef88fea",
+    "figuras": 2218,
+    "indice_sha256": "f7a8cfe803c39db72f3ca214b9d80440a7907260b3c047b8187c19633263592e",
+    "dimensiones": [
+      7680,
+      3840
+    ],
+    "review_points": [
+      {
+        "id": "alauda-f0",
+        "frame": 0,
+        "t": 0.0,
+        "title": "Fotograma 0 · lectura visual",
+        "note": "Señales direccionales y señal circular con orla roja en el cruce. Cebreado en la intersección y línea de borde.",
+        "image_url": "analisis/CU-V-3321_f00000.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f876",
+        "frame": 876,
+        "t": 175.2,
+        "title": "Fotograma 876 · lectura visual",
+        "note": "Trazo oscuro irregular, aproximadamente longitudinal, junto a la marca de borde. La imagen no permite asignar tipo ni gravedad. Eje discontinuo y líneas de borde.",
+        "image_url": "analisis/CU-V-3321_f00876.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f1752",
+        "frame": 1752,
+        "t": 350.4,
+        "title": "Fotograma 1752 · lectura visual",
+        "note": "Señal circular clara con varias bandas diagonales oscuras. Dos líneas de eje contiguas, una discontinua.",
+        "image_url": "analisis/CU-V-3321_f01752.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f2627",
+        "frame": 2627,
+        "t": 525.4,
+        "title": "Fotograma 2627 · lectura visual",
+        "note": "Cambio de tonalidad de la superficie en el carril. La causa queda sin determinar. Eje discontinuo y líneas de borde.",
+        "image_url": "analisis/CU-V-3321_f02627.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      },
+      {
+        "id": "alauda-f3503",
+        "frame": 3503,
+        "t": 700.6,
+        "title": "Fotograma 3503 · lectura visual",
+        "note": "Carteles de orientación en una intersección dentro de la población. Línea blanca junto al borde derecho.",
+        "image_url": "analisis/CU-V-3321_f03503.jpg",
+        "marks": [],
+        "mostrar_acceso_fotogramas": true
+      }
+    ]
+  }
+}

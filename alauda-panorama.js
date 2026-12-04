@@ -1,6 +1,7 @@
 'use strict';
 // Proyección rectilínea de la panorámica equirectangular entregada por Alauda.
 (() => {
+    const el=id=>document.getElementById(id);
     const panel=el('photo-viewer'), pane=el('pv-pano'), viewport=document.createElement('canvas');
     const caption=el('pv-readout'), position=el('pv-pos');
     const [prev,next]=el('pv-nav').querySelectorAll('button');
@@ -8,7 +9,7 @@
     viewport.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab';
     viewport.setAttribute('aria-label','Panorámica. Arrastre o use las flechas para girar y la rueda o las teclas más y menos para ampliar.');
     pane.append(viewport);
-    el('pv-img').hidden=true;
+
     let active=false, source=null, serial=0, photo=0, yaw=0, pitch=0, fov=90, pointer=null, animation=0;
     const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
     const radians=Math.PI/180;
@@ -60,17 +61,20 @@
     };
     new ResizeObserver(refresh).observe(pane);
     function close(){
-        active=false;serial++;source=null;pointer=null;panel.hidden=true;panel.style.display='none';
+        active=false;serial++;source=null;pointer=null;panel.style.display='none';pane.style.display='none';
+        el('pv-img').style.display='block';prev.onclick=()=>stepPhoto(-1);next.onclick=()=>stepPhoto(1);panel._onClose=closePhotoView;
         viewport.getContext('2d').clearRect(0,0,viewport.width,viewport.height);
         if(animation)cancelAnimationFrame(animation);animation=0;delete viewport.dataset.foto;
     }
     async function open(f) {
+        const track=AlaudaPrograma.ficha;
         if(!track||!Number.isInteger(f)||f<0||f>=track.fotogramas)return;
         if(!active){yaw=pitch=0;fov=90;}
         active=true;source=null;photo=f;const generation=++serial;
-        video.pause();seekFrame(f);
-        el('pv-title').textContent=track.carretera+' · Vista 360°';
-        const suffix=track.independiente?' · foto sin posición atribuida':' · posición de Alauda';
+        VIDEO.el.pause();seekStudyVideo(f/track.fps);
+        prev.onclick=()=>open(photo-1);next.onclick=()=>open(photo+1);panel._onClose=close;el('pv-img').style.display='none';
+        el('pv-title').textContent=track.road+' · Vista 360°';
+        const suffix=!track.sincronizado?' · foto sin posición atribuida':' · posición de Alauda';
         position.textContent=(f+1)+' / '+track.fotogramas+' · f'+f+suffix;
         prev.disabled=f===0;next.disabled=f+1===track.fotogramas;
         panel.hidden=false;panel.style.display='flex';pane.style.display='block';
@@ -78,7 +82,7 @@
         viewport.getContext('2d').clearRect(0,0,viewport.width,viewport.height);
         const img=new Image();
         try {
-            img.src=await AlaudaPages.capturar(track.carretera,f);
+            img.src=await AlaudaPages.capturar(track.road,f);
             await img.decode();if(generation!==serial)return;
             if(img.naturalWidth!==2*img.naturalHeight)throw Error('La imagen carece de proyección 2:1.');
             const buffer=document.createElement('canvas');buffer.width=img.naturalWidth;buffer.height=img.naturalHeight;
@@ -86,12 +90,15 @@
             refresh();
         }catch(e){if(serial===generation)caption.textContent='No se pudo abrir la panorámica. '+e.message;}
     }
-    prev.onclick=()=>open(photo-1);next.onclick=()=>open(photo+1);
-    prev.setAttribute('aria-label','Fotografía anterior');next.setAttribute('aria-label','Fotografía siguiente');
-    makeDraggable(panel,el('pv-bar'),{onClose:close});
-    const separate=panel.querySelector('[title="Abrir en ventana aparte"]');
-    if(separate)separate.remove();
-    document.addEventListener('alauda-descargar-carretera',close);
-    document.addEventListener('alauda-abrir-vista',close);
-    close();window.abrirPanoramaAlauda=open;
+    document.addEventListener('study-video-changed',()=>{if(active)close();});
+    const boton=document.createElement('button');
+    boton.type='button';boton.className='f-btn secondary';boton.id='alauda-foto-360';
+    boton.textContent='Explorar fotografía 360° en este instante';
+    boton.onclick=()=>{
+        const f=AlaudaPrograma.ficha;
+        if(!f)return;
+        el('study-vision-details').close();
+        open(Math.max(0,Math.min(f.fotogramas-1,Math.floor(VIDEO.el.currentTime*f.fps+1e-8))));
+    };
+    el('study-review').append(boton);
 })();

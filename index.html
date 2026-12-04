@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta name="referrer" content="no-referrer">
+<head><script src="cliente-pages.js"></script><script src="alauda-rutas.js"></script><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:;script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.ign.es https://servicios.idee.es https://ovc.catastro.meh.es https://nap.dgt.es;media-src 'self' data: blob:;connect-src 'self' blob: https://nominatim.openstreetmap.org;font-src 'self' data:;worker-src 'self' blob:">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALVAC · Plataforma Vial — Estudio de carreteras</title>
+    <title>Estudio de carretera de Alauda</title>
     <link rel="icon" href="data:,">
 
     <!-- OpenLayers 9 -->
     <link rel="stylesheet" href="vendor/ol/ol.css">
     <script src="vendor/ol/ol.js"></script>
+    <link rel="stylesheet" href="vendor/pannellum/pannellum.css">
+    <script src="vendor/pannellum/pannellum.js"></script>
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
@@ -332,8 +334,6 @@
     .estudio-sec { padding: 10px; }
     .estudio-sec > .f-btn { width: 100%; }
     .estudio-sec > .f-btn + .f-btn { margin-top: 6px; }
-    #study-open-inventory { margin-top: 6px; }
-    #study-open-inventory[hidden] { display: none; }
     .estudio-sec .sec-sep { border-top: 1px solid var(--border); margin: 10px 0; }
     .estudio-sec .sec-hint { color: var(--text2); font-size: 11px; line-height: 1.5; }
     #cenital-status:empty { display:none; }
@@ -1587,7 +1587,7 @@
     .station-parameters strong { color: var(--text0); font-weight: 600; font-variant-numeric: tabular-nums; }
     .station-parameters small { color: var(--text1); margin-inline-start: .35em; }
     </style>
-<link rel="stylesheet" href="estudio.css"></head>
+<link rel="stylesheet" href="alauda.css"></head>
 <body>
 <div id="shell">
 
@@ -1635,12 +1635,12 @@
             <div class="basemap-grid">
                 <div class="bm-thumb active" data-base="osm" onclick="changeBase('osm', this)" title="OpenStreetMap">
                     <span class="bm-placeholder" aria-hidden="true">OSM</span>
-                    <img alt="OSM" onerror="this.onerror=null;this.hidden=true;">
+                    <img src="https://tile.openstreetmap.org/6/32/22.png" alt="OSM" onerror="this.onerror=null;this.hidden=true;">
                     <div class="bm-label">OSM</div>
                 </div>
                 <div class="bm-thumb" data-base="pnoa" onclick="changeBase('pnoa', this)" title="PNOA Ortofoto">
                     <span class="bm-placeholder" aria-hidden="true">PNOA</span>
-                    <img alt="PNOA" onerror="this.onerror=null;this.hidden=true;">
+                    <img src="https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fjpeg&TRANSPARENT=true&LAYERS=OI.OrthoimageCoverage&CRS=EPSG%3A4326&STYLES=&WIDTH=64&HEIGHT=64&BBOX=41.5%2C-3%2C43%2C-1" alt="PNOA" onerror="this.onerror=null;this.hidden=true;">
                     <div class="bm-label">Ortofoto</div>
                 </div>
                 <div class="bm-thumb" data-base="ign" onclick="changeBase('ign', this)" title="IGN Base">
@@ -1723,7 +1723,7 @@
                         <div class="litem-top">
                             <input type="checkbox" id="chk-hitos" onchange="toggleLayer('hitos',this.checked)">
                             <div class="litem-dot" style="background:#1abc9c;"></div>
-                            <label for="chk-hitos">Hitos kilométricos <small style="color:var(--text2)">(IGN)</small></label>
+                            <label for="chk-hitos">Referencias de PK <small style="color:var(--text2)">(Alauda)</small></label>
                             <span class="lcount" id="cnt-hitos"></span>
                         </div>
                         <div class="litem-opacity">
@@ -2055,16 +2055,6 @@
                             <i class="fa-solid fa-route"></i> Cargar
                         </button>
                         <button id="study-show-video" class="f-btn secondary" hidden onclick="toggleStudyVideo()" aria-expanded="false">Mostrar vídeo</button>
-                        <button id="study-alauda-open" class="f-btn secondary" hidden>Resultados del recorrido</button>
-                        <details id="study-murcia-results" hidden>
-                            <summary>Salidas de Murcia · todos los vídeos</summary>
-                            <iframe title="Consulta de las salidas de Murcia" style="width:100%;height:65vh;border:0"></iframe>
-                            <a href="/salidas-murcia/Salidas.html" target="_blank" rel="noopener">Abrir consulta a tamaño completo</a>
-                        </details>
-                        <dialog id="study-alauda-panel" style="width:min(1000px,93vw);height:min(820px,90vh);padding:10px;border:1px solid var(--border)">
-                            <form method="dialog" style="text-align:right"><button class="f-btn secondary" style="width:auto">Cerrar</button></form>
-                            <iframe id="study-alauda-frame" title="Resultados viales de Alauda" style="width:100%;height:calc(100% - 38px);border:0"></iframe>
-                        </dialog>
                         <div class="sec-sep"></div>
 
                         <button id="study-import-media" class="f-btn secondary" onclick="document.getElementById('video-file').click()">
@@ -2094,7 +2084,7 @@
                 <div class="lgroup-body collapsed" id="study-vision-body">
                     <div class="estudio-sec">
                         <div class="vision-heading">
-                            <strong id="vision-count-origin">Categorías</strong>
+                            <button type="button" class="alauda-origen" id="vision-count-origin" title="Datos y revisión de las categorías" aria-haspopup="dialog" aria-controls="study-vision-details" onclick="openStudyVisionDetails()">Categorías</button>
                         </div>
                         <div id="vision-layers" role="group" aria-labelledby="vision-count-origin">
                             <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-firmes" onchange="setVisionCategoryVisibility('firmes', this.checked, {allTypes:true})"> Firmes <span id="vision-count-firmes">—</span></label><button type="button" id="vision-export-firmes" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('firmes')" title="Exportar Firmes" aria-label="Exportar Firmes" disabled><i class="fa-solid fa-download"></i></button></div>
@@ -2102,10 +2092,6 @@
                             <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-marcas_viales" onchange="setVisionCategoryVisibility('marcas_viales', this.checked, {allTypes:true})"> Marcas Viales <span id="vision-count-marcas_viales">—</span></label><button type="button" id="vision-export-marcas_viales" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('marcas_viales')" title="Exportar Marcas Viales" aria-label="Exportar Marcas Viales" disabled><i class="fa-solid fa-download"></i></button></div>
                             <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-contencion_balizamiento" onchange="setVisionCategoryVisibility('contencion_balizamiento', this.checked, {allTypes:true})"> Contención y balizamiento <span id="vision-count-contencion_balizamiento">—</span></label><button type="button" id="vision-export-contencion_balizamiento" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('contencion_balizamiento')" title="Exportar Contención y balizamiento" aria-label="Exportar Contención y balizamiento" disabled><i class="fa-solid fa-download"></i></button></div>
                         </div>
-                        <button type="button" class="f-btn secondary" id="study-open-inventory" hidden
-                                aria-haspopup="dialog" aria-controls="study-vision-details" onclick="abrirPrimerElementoInventario()">Elementos contrastados</button>
-                        <button type="button" class="f-btn secondary" id="study-open-review-points" hidden
-                                aria-haspopup="dialog" aria-controls="study-vision-details">Fotogramas revisados</button>
                         <div id="study-download-ready"></div>
                         <div id="vision-catalog-error" role="alert" class="sec-hint"></div>
                         <div id="vision-error" role="alert" class="sec-hint"></div>
@@ -2314,8 +2300,8 @@
                     <div class="estudio-sec">
                         <button type="button" id="study-compare-views" class="f-btn" onclick="abrirComparacionVistas()">Comparar vistas</button>
                         <button type="button" id="study-order-views" class="f-btn secondary" onclick="ordenarVentanasEstudio()" title="Volver a colocar las ventanas abiertas en la cuadrícula">Ordenar ventanas</button>
-                        <details><summary>Nube de puntos</summary>
-                        <button id="btn-open-nube" class="f-btn" onclick="openNubeExistente()" disabled>Abrir nube de puntos</button>
+                        <details><summary>Gemelo digital</summary>
+                        <button id="btn-alauda-gemelo" class="f-btn" onclick="AlaudaEstudio.gemelo()">Abrir gemelo digital</button>
                         <p id="study-cloud-clock" class="sec-hint"></p>
                         <button id="btn-station-map" class="f-btn secondary" onclick="openStudyStationMap()" disabled>Parámetros en el mapa</button>
                         <button id="study-measure-frame" class="f-btn secondary" onclick="abrirMedicionFotograma()"><i class="fa-solid fa-ruler"></i> Medir sobre fotograma</button>
@@ -2324,19 +2310,14 @@
                             <summary>Visibilidad de parada, cruce y adelantamiento</summary>
                             <div id="study-visibility" class="sec-hint"></div>
                         </details>
-                        <button class="f-btn secondary" onclick="loadNubeOptions()" title="Consultar los resultados del vídeo cargado">Actualizar</button>
-                        <p id="nube-status" class="sec-hint" role="status">Carga un vídeo para consultar su reconstrucción.</p>
-                        <button class="f-btn" onclick="generateGemelo()">
-                            <i class="fa-solid fa-cubes"></i> Generar gemelo digital
-                        </button>
+                        
+                        <p hidden id="nube-status" class="sec-hint" role="status">Carga un vídeo para consultar su reconstrucción.</p>
+                        
                         </details>
                         <details><summary>PNOA</summary>
                         <button id="btn-pnoa-reference" class="f-btn secondary" onclick="openPnoaReference()">Abrir terreno PNOA</button>
                         </details>
-                        <details><summary>Simulación 3D</summary>
-                        <button id="btn-study-unreal" class="f-btn secondary" onclick="openStudyUnreal()">Abrir simulación del recorrido</button>
-                        <p id="study-unreal-status" class="sec-hint" role="status"></p>
-                        </details>
+                        
                     </div>
                 </div>
             </div>
@@ -2356,17 +2337,6 @@
                         </button>
                         <div class="sec-sep"></div>
                         <p class="f-label">Audio y transcripción</p>
-                        <div hidden id="study-grabadora">
-                            <label class="f-label" for="grabadora-pasaje">Grabadora de campo</label>
-                            <p id="grabadora-origen" class="sec-hint"></p>
-                            <select class="f-input" id="grabadora-pasaje" onchange="cambiarPasajeCampo()"></select>
-                            <div class="vision-action-row">
-                                <button class="f-btn secondary" type="button" id="grabadora-ver" onclick="verPasajeCampo()">Ver en vídeo</button>
-                                <button class="f-btn secondary" type="button" onclick="escucharPasajeCampo()">Escuchar grabadora</button>
-                            </div>
-                            <audio controls hidden id="grabadora-player" preload="none" style="max-width:100%"></audio>
-                            <p class="sec-hint" id="grabadora-estado" role="status"></p>
-                        </div>
                         <button class="f-btn secondary" onclick="cargarTranscripcionGuardada(VIDEO.currentName, true)">Transcripción</button>
                         <button class="f-btn" onclick="transcribeNow()">
                             <i class="fa-solid fa-microphone-lines"></i> Transcribir audio
@@ -2522,7 +2492,7 @@
             </div>
             <video id="vp-video" controls preload="metadata"></video>
             <form id="vp-seek-form" novalidate>
-                <label id="vp-seek-time-label" for="vp-seek-time">Tiempo (s)</label>
+                <label for="vp-seek-time">Tiempo (s)</label>
                 <input id="vp-seek-time" type="text" inputmode="decimal" placeholder="—" title="Tiempo actual. Escribe un segundo y pulsa Ir."
                     autocomplete="off" aria-describedby="vp-seek-feedback">
                 <button id="vp-seek-button" type="submit">Ir</button>
@@ -2632,305 +2602,70 @@
 
 </div><!-- /#shell -->
 
-<template id="alauda-carretera">
-<details><summary>Fotograma y posición de Alauda</summary>
-<form id="ir-frame"><label for="frame">Fotograma</label> <input type="number" step="1" min="0" id="frame" required> <button>Ir</button></form>
-<p id="procedencia" class="sec-hint"></p><label id="campo-fila" hidden>Fila de posición <input id="fila" type="range" min="1" step="1"></label>
-<output id="posicion"></output></details></template>
-<template id="alauda-consulta"><section id="evidencias" hidden><h2>Fotografía vinculada</h2><p id="sin-foto"></p>
-<div class="botonera"><button id="anterior" type="button">Resultado anterior</button><button id="siguiente" type="button">Siguiente resultado</button></div>
-<div id="ficha" hidden><label>Imagen y vista <select id="vista"></select></label>
-<figure><div class="imagen"><img id="foto" alt=""><svg id="formas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-<figcaption id="pie"></figcaption></figure><ul id="objetos"></ul></div></section>
-<div id="modulo" hidden><button data-page="recorrido" id="volver" type="button" class="f-btn secondary" hidden>Volver al recorrido</button><iframe title="Consulta de la carretera seleccionada" id="hijo"></iframe></div></template>
-<script>function toggleGroup(hdr, expand = hdr.classList.contains('collapsed')) {
-    hdr.classList.toggle('collapsed', !expand);
-    hdr.nextElementSibling.classList.toggle('collapsed', !expand);
-    if (hdr.hasAttribute('aria-expanded')) hdr.setAttribute('aria-expanded', String(expand));
-}
+<script src="map-legend.js"></script>
+<script src="lenguaje-tecnico.js"></script>
+<script src="gemelo-seleccion.js"></script>
+<script src="datos-trazado.js?v=20261118-parametros"></script>
+<script src="visibilidad-trazado.js?v=20261118-miguel"></script>
+<script src="gis-core.js?v=20261201-etiquetador-n110"></script>
+<script src="revision-visual.js?v=20261127-panel-va"></script>
+<script src="carriageway-inventory.js"></script>
+<script src="carriageway-surfaces.js"></script>
+<script src="automatic-video.js?v=20261127-panel-va"></script>
+<script src="estudio-enlace.js"></script>
+<script src="cenital-view.js"></script>
+<script src="detection-view.js"></script>
+<script src="firme-tramos.js"></script>
+<script src="vision-tracking.js"></script>
+<script src="contencion-balizamiento.js"></script>
+<script src="orden-mapa.js"></script>
+<script src="locucion.js?v=20261118-grabacion"></script>
 
-function restoreMinimizedWindow(panel) {
-    if (!panel || panel.dataset?.min !== '1') return false;
-    Array.from(panel.children || []).forEach(child => {
-        if (child === panel._handle || child.dataset._pd === undefined) return;
-        child.style.display = child.dataset._pd;
-        delete child.dataset._pd;
-    });
-    panel.style.height = panel.dataset._ph || '';
-    panel.style.minHeight = panel.dataset._pmh || '';
-    panel.style.resize = panel.dataset._pr || 'both';
-    delete panel.dataset._ph;
-    delete panel.dataset._pmh;
-    delete panel.dataset._pr;
-    panel.dataset.min = '0';
-    return true;
-}
+<script src="medicion-fotograma.js?v=20261118-medicion"></script>
+<script src="informe-estado.js?v=20261127-informe"></script>
+<script src="study-analysis.js"></script>
+<script src="terreno-pnoa.js"></script>
+<script src="reconstruccion-estudio.js"></script>
+<script src="comparar-vistas.js"></script>
+<script src="barra-video.js"></script>
+<script src="accidente-paso.js"></script>
+<script src="study-export-formats.js"></script>
+<script src="study-exports.js"></script>
+<script src="inventario-contrastado.js"></script>
 
-function resetWindow(panel) {
-    // Restaura posición y tamaño originales (sale de minimizado/maximizado)
-    restoreMinimizedWindow(panel);
-    const disp = panel.style.display || getComputedStyle(panel).display;
-    panel.setAttribute('style', panel.dataset.originStyle || '');
-    panel.style.display = (disp && disp !== 'none') ? disp : 'flex';
-    panel.style.resize = 'both';
-    panel.dataset.min = '0';
-    panel.dataset.max = '0';
-    delete panel.dataset._preMax;
-}
-
-function toggleMinimize(panel) {
-    const handle = panel._handle;
-    if (restoreMinimizedWindow(panel)) return;
-    Array.from(panel.children).forEach(ch => {
-        if (ch === handle) return;
-        ch.dataset._pd = ch.style.display; ch.style.display = 'none';
-    });
-    panel.dataset._ph = panel.style.height;
-    panel.dataset._pmh = panel.style.minHeight;
-    panel.dataset._pr = panel.style.resize;
-    panel.style.height = 'auto'; panel.style.minHeight = '0';
-    panel.style.resize = 'none'; panel.dataset.min = '1';
-}
-
-function toggleMaximize(panel) {
-    // Un maximizado minimizado vuelve a mostrarse maximizado. Sus hijos deben
-    // restaurarse antes de tocar la geometría del contenedor.
-    const wasMinimized = restoreMinimizedWindow(panel);
-    if (wasMinimized && panel.dataset.max === '1') return;
-    if (panel.dataset.max === '1') {
-        panel.setAttribute('style', panel.dataset._preMax || panel.dataset.originStyle || '');
-        panel.style.display = 'flex'; panel.style.resize = 'both'; panel.dataset.max = '0';
-    } else {
-        panel.dataset._preMax = panel.getAttribute('style') || '';
-        // position:fixed -> rellena el viewport real (no el del contenedor),
-        // así los iconos de la barra y los controles quedan siempre a la vista.
-        panel.style.position = 'fixed';
-        panel.style.left = '0'; panel.style.top = '0';
-        panel.style.right = 'auto'; panel.style.bottom = 'auto';
-        panel.style.width = '100vw'; panel.style.height = '100vh';
-        panel.style.maxWidth = '100vw'; panel.style.maxHeight = '100vh';
-        panel.style.zIndex = '4000';
-        panel.style.display = 'flex'; panel.dataset.max = '1';
-    }
-}
-
-function popOutWindow(panel) {
-        const video = panel.querySelector('video');
-        if (document.pictureInPictureEnabled && video?.requestPictureInPicture) {
-            video.requestPictureInPicture().catch(() => toggleMaximize(panel));
-        } else toggleMaximize(panel);
-    }
-    function _winBtn(icon, title) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'win-ctl';
-    b.title = title;
-    b.setAttribute('aria-label', title);
-    b.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>';
-    b.addEventListener('mousedown', e => e.stopPropagation());
-    return b;
-}
-
-// Coloca las ventanas emergentes ordenadas en el lado derecho, en cascada,
-// para que no se solapen y se vean todas las barras de título.
-let _winCascade = 0;
-function placeWindowRight(panel) {
-    const margin = 16, step = 32;
-    const w = panel.offsetWidth || parseInt(panel.style.width, 10) || 360;
-    const slot = _winCascade++ % 6;
-    const left = Math.max(margin, window.innerWidth - w - margin - slot * step);
-    panel.style.right = 'auto';
-    panel.style.bottom = 'auto';
-    panel.style.left = left + 'px';
-    panel.style.top = (80 + slot * step) + 'px';
-}
-
-// Persistencia de tamaño/posición de una ventana (localStorage).
-function saveWinGeometry(panel) {
-    if (!panel || !panel.id || panel.dataset.max === '1' || panel.dataset.min === '1') return;
+<script>
+compactarBarraVideo({studyLayout:true});
+async function mostrarDestinosDeEscritorio() {
+    const panel = document.getElementById('desktop-destinos');
+    const api = window.pywebview?.api;
+    if (!api?.listar_destinos || !panel.hidden) return;
     try {
-        localStorage.setItem('wingeo:' + panel.id, JSON.stringify({
-            left: panel.style.left, top: panel.style.top,
-            width: panel.style.width, height: panel.style.height
-        }));
-    } catch (e) {}
-}
-function restoreWinGeometry(panel) {
-    if (!panel || !panel.id) return false;
-    try {
-        const raw = localStorage.getItem('wingeo:' + panel.id);
-        if (!raw) return false;
-        const g = JSON.parse(raw);
-        if (g.left)   { panel.style.left = g.left; panel.style.right = 'auto'; }
-        if (g.top)    { panel.style.top = g.top; panel.style.bottom = 'auto'; }
-        if (g.width)  panel.style.width = g.width;
-        if (g.height) panel.style.height = g.height;
-        return true;
-    } catch (e) { return false; }
-}
-
-// Cierra una ventana: aborta su proceso/stream asociado y la oculta (o ejecuta
-// su _onClose). Así, cerrar el gemelo (u otra ventana con proceso) lo cancela.
-function closeWindow(panel) {
-    if (!panel) return;
-    try { if (panel._stream && typeof panel._stream.close === 'function') panel._stream.close(); } catch (e) {}
-    panel._stream = null;
-    panel._closed = true;
-    if (typeof panel._onClose === 'function') { try { panel._onClose(panel); } catch (e) {} }
-    else panel.style.display = 'none';
-}
-
-function makeDraggable(panel, handle, opts) {
-    opts = opts || {};
-    if (panel.dataset.originStyle === undefined) panel.dataset.originStyle = panel.getAttribute('style') || '';
-    if (panel.dataset.persist === '1') restoreWinGeometry(panel);
-    if (typeof opts.onClose === 'function') panel._onClose = opts.onClose;
-    panel._handle = handle;
-    if (handle) { handle.style.userSelect = 'none'; handle.style.touchAction = 'none'; }
-    panel.style.resize = 'both';
-    if (getComputedStyle(panel).overflow === 'visible') panel.style.overflow = 'hidden';
-
-    // Controles tipo ventana de Windows (una sola vez):
-    //   [funciones extra]  |  minimizar  maximizar  cerrar
-    if (handle && !handle.querySelector('.win-controls')) {
-        const ctl = document.createElement('span');
-        ctl.className = 'win-controls';
-        ctl.style.cssText = 'margin-left:auto;display:flex;gap:2px;align-items:center;';
-
-        // Funciones extra: primero las propias de la ventana, luego pop-out y reset
-        const extras = [];
-        (opts.extras || []).forEach(x => {
-            const b = _winBtn(x.icon, x.title);
-            b.addEventListener('click', e => { e.stopPropagation(); x.onClick(panel); });
-            extras.push(b);
-        });
-        const bPop = _winBtn('fa-up-right-from-square', 'Abrir en ventana aparte');
-        const bRst = _winBtn('fa-rotate-left', 'Restaurar posición y tamaño');
-        bPop.addEventListener('click', e => { e.stopPropagation(); popOutWindow(panel); });
-        bRst.addEventListener('click', e => { e.stopPropagation(); resetWindow(panel); });
-        extras.push(bPop, bRst);
-        extras.forEach(b => ctl.appendChild(b));
-
-        // Divisor entre las funciones extra y los controles de ventana
-        const sep = document.createElement('span');
-        sep.style.cssText = 'width:1px;height:14px;background:var(--border,#2a3a47);margin:0 5px;flex:0 0 auto;';
-        ctl.appendChild(sep);
-
-        // Controles estándar tipo Windows
-        const bMin = _winBtn('fa-window-minimize', 'Minimizar');
-        const bMax = _winBtn('fa-window-maximize', 'Maximizar / restaurar');
-        const bCls = _winBtn('fa-xmark', 'Cerrar');
-        const legacyClose = handle.querySelector('#nw-x, #pf-x, #rw-x');
-        if (legacyClose) { bCls.id = legacyClose.id; legacyClose.remove(); }
-        bCls.style.fontSize = '14px';
-        bMin.addEventListener('click', e => { e.stopPropagation(); toggleMinimize(panel); });
-        bMax.addEventListener('click', e => { e.stopPropagation(); toggleMaximize(panel); });
-        bCls.addEventListener('click', e => { e.stopPropagation(); closeWindow(panel); });
-        ctl.appendChild(bMin); ctl.appendChild(bMax); ctl.appendChild(bCls);
-        handle.appendChild(ctl);
+        const grupos = await api.listar_destinos();
+        const contenido = document.createDocumentFragment();
+        for (const [nombre, destinos] of Object.entries(grupos)) {
+            const titulo = document.createElement('h3');
+            titulo.className = 'f-label';
+            titulo.textContent = nombre;
+            contenido.append(titulo);
+            for (const destino of destinos) {
+                const boton = document.createElement('button');
+                boton.type = 'button';
+                boton.className = 'f-btn secondary';
+                boton.textContent = destino;
+                boton.addEventListener('click', () => {
+                    api.abrir_destino(destino).catch(() => showToast('No se ha podido abrir ' + destino));
+                });
+                contenido.append(boton);
+            }
+        }
+        panel.replaceChildren(contenido);
+        panel.hidden = false;
+    } catch {
+        showToast('No se han podido cargar los estudios y materiales.');
     }
-
-    if (!panel.querySelector(':scope > .win-resizer')) {
-        const rz = document.createElement('span');
-        rz.className = 'win-resizer';
-        rz.title = 'Redimensionar';
-        rz.style.cssText = 'position:absolute;right:2px;bottom:2px;width:14px;height:14px;' +
-            'cursor:nwse-resize;z-index:20;opacity:.65;';
-        rz.innerHTML = '<i class="fa-solid fa-grip-lines" style="font-size:10px;transform:rotate(135deg);display:block;color:var(--text2,#93a4b3);"></i>';
-        panel.appendChild(rz);
-        let resizing = false, sx = 0, sy = 0, sw = 0, sh = 0;
-        rz.addEventListener('mousedown', e => {
-            const r = panel.getBoundingClientRect();
-            resizing = true; sx = e.clientX; sy = e.clientY; sw = r.width; sh = r.height;
-            panel.style.right = 'auto'; panel.style.bottom = 'auto';
-            panel.style.left = r.left + 'px'; panel.style.top = r.top + 'px';
-            e.stopPropagation(); e.preventDefault();
-        });
-        document.addEventListener('mousemove', e => {
-            if (!resizing) return;
-            panel.style.width = Math.max(220, sw + e.clientX - sx) + 'px';
-            panel.style.height = Math.max(80, sh + e.clientY - sy) + 'px';
-        }, {signal: opts.signal});
-        document.addEventListener('mouseup', () => {
-            if (resizing && panel.dataset.persist === '1') saveWinGeometry(panel);
-            resizing = false;
-        }, {signal: opts.signal});
-    }
-
-    let sx, sy, sl, st, dragging = false;
-    handle.addEventListener('mousedown', e => {
-        // No iniciar arrastre desde ningún botón/control (cerrar, min, max, etc.)
-        if (e.target.closest('button') || e.target.closest('#vp-close') ||
-            e.target.closest('.win-controls') || e.target.closest('.win-resizer')) return;
-        dragging = true;
-        sx = e.clientX; sy = e.clientY;
-        const r = panel.getBoundingClientRect();
-        sl = r.left; st = r.top;
-        panel.style.right = 'auto'; panel.style.bottom = 'auto';
-        panel.style.left = sl + 'px'; panel.style.top = st + 'px';
-        e.preventDefault();
-    });
-    document.addEventListener('mousemove', e => {
-        if (!dragging) return;
-        panel.style.left = (sl + e.clientX - sx) + 'px';
-        panel.style.top  = (st + e.clientY - sy) + 'px';
-    }, {signal: opts.signal});
-    document.addEventListener('mouseup', () => {
-        if (dragging && panel.dataset.persist === '1') saveWinGeometry(panel);
-        dragging = false;
-    }, {signal: opts.signal});
 }
-
-// ═══════════════════════════════════════════
-function locucionStyleSheet() {
-    if (document.getElementById('locucion-style')) return;
-    const style = document.createElement('style');
-    style.id = 'locucion-style';
-    style.textContent = [
-        '#locucion-window{position:absolute;right:12px;top:12px;z-index:600;width:min(390px,calc(100% - 24px));',
-        'max-height:calc(100% - 64px);display:flex;flex-direction:column;background:var(--bg0);color:var(--text0);',
-        'border:1px solid var(--accent);border-radius:8px;box-shadow:var(--mapa-leyenda-sombra,none);overflow:hidden;}',
-        '#locucion-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg2);',
-        'border-bottom:1px solid var(--border);cursor:move;user-select:none;font-size:12px;flex-shrink:0;}',
-        '#locucion-bar > i{color:var(--accent);}',
-        '#locucion-titulo{color:var(--text1);font-weight:600;}',
-        '#locucion-cerrar{margin-left:auto;border:0;background:transparent;color:var(--text2);font-size:16px;line-height:1;cursor:pointer;}',
-        '#locucion-cuerpo{padding:8px 10px;overflow:auto;flex:1 1 auto;min-height:0;font-size:12px;line-height:1.4;}',
-        '.locucion-rotulo{margin:0 0 6px;padding:5px 8px;background:var(--fila);border-left:3px solid var(--aviso);',
-        'color:var(--text1);font-size:10.5px;}',
-        '.locucion-controles{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 2px;}',
-        '.locucion-controles .f-btn{width:auto;flex:1 1 auto;margin-top:0;}',
-        '#locucion-grabacion{padding:4px 10px;border-bottom:1px solid var(--border);flex-shrink:0;}',
-        '#locucion-grabacion [hidden]{display:none;}',
-        '#locucion-grabacion[data-estado="grabando"] #locucion-grabacion-estado{color:var(--text0);font-weight:600;}',
-        '.locucion-casilla{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text1);cursor:pointer;}',
-        '#locucion-escuchar[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}',
-        '.locucion-sec{margin:8px 0 2px;font-weight:600;color:var(--text1);font-size:11px;}',
-        '.locucion-nota{margin:2px 0 4px;color:var(--text2);font-size:10.5px;}',
-        '.locucion-aviso{margin:6px 0;padding:6px 8px;background:var(--fila);border-left:3px solid var(--aviso);font-size:11px;color:var(--text1);}',
-        '.locucion-lista{list-style:none;margin:0;padding:0;}',
-        '.locucion-frase{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;width:100%;text-align:left;border:0;',
-        'border-top:1px solid var(--bg3);background:transparent;padding:4px 4px;cursor:pointer;font:inherit;color:var(--text0);}',
-        '.locucion-frase:hover{background:var(--bg2);}',
-        '.locucion-frase.activa{background:var(--locucion-activa);box-shadow:inset 3px 0 0 var(--accent);}',
-        '.locucion-t{font-family:"Cascadia Code","Fira Mono",monospace;font-size:10.5px;color:var(--accent);white-space:nowrap;}',
-        '.locucion-pk{font-size:10.5px;color:var(--text1);text-align:right;}',
-        '.locucion-pk.sin-pk{color:var(--text2);}',
-        '.locucion-texto{grid-column:1 / -1;font-size:11.5px;}',
-        '.locucion-fuera-fila{display:grid;grid-template-columns:auto 1fr auto;gap:1px 8px;align-items:baseline;',
-        'padding:4px 4px;border-top:1px solid var(--bg3);color:var(--text1);}',
-        '.locucion-fuera-fila .locucion-t{color:var(--text2);}',
-        '.locucion-fuera-fila .locucion-texto{grid-column:auto;}',
-        '.locucion-fuera-fila.activa{background:var(--locucion-activa);}',
-        '.locucion-oir{border:1px solid var(--border);border-radius:4px;background:var(--bg1);color:var(--text1);',
-        'font:inherit;font-size:10.5px;padding:1px 7px;cursor:pointer;}',
-        '.locucion-procedencia{margin-top:8px;font-size:10.5px;color:var(--text1);}',
-        '.locucion-procedencia summary{cursor:pointer;font-weight:600;}',
-        '.locucion-procedencia ul{margin:4px 0 0;padding-left:16px;}',
-        '#vp-subtitle .locucion-sub-texto{display:block;color:var(--locucion-sub-texto);}',
-        '#vp-subtitle .locucion-sub-rotulo{display:block;margin-top:2px;font-size:10px;line-height:1.3;color:var(--locucion-sub-rotulo);}',
-    ].join('');
-    (document.head || document.body).appendChild(style);
-}
-
-</script><script src="cliente-pages.js"></script><script src="pages-media.js"></script><script src="barra-video.js"></script><script src="cartografia_herramientas.js"></script><script src="cartografia.js"></script><script src="estudio.js"></script><script src="escritorio_alauda.js"></script><script src="panorama_alauda.js"></script><script src="gemelo-recorrido-ligero.js"></script><script src="gemelo_alauda.js"></script><script src="visibilidad-trazado.js"></script><script src="cenital_alauda.js"></script><script src="medicion-fotograma.js"></script><script src="fotogramas_alauda.js"></script><script src="senalizacion_alauda.js"></script><script src="paneles_alauda.js"></script><script src="pages-ui.js"></script></body></html>
+window.addEventListener('pywebviewready', mostrarDestinosDeEscritorio, {once:true});
+if (window.pywebview?.api) mostrarDestinosDeEscritorio();
+</script>
+<script src="pages-media.js"></script><script src="gemelo-recorrido-ligero.js"></script><script src="alauda-api.js"></script><script src="alauda-programa.js"></script><script src="alauda-estudio.js"></script><script src="alauda-panorama.js"></script></body>
+</html>
