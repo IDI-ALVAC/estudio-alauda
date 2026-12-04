@@ -246,8 +246,8 @@
     "audio": "Los tres montajes proceden de fotografías y carecen de audio de cámara.",
     "locucion": "Comentario personal grabado por la persona y conservado en su navegador."
   },
-  "base_git": "40c196d62d2e61ccc8337f61b27b241081901b3e",
-  "sha256_manifiesto_base": "88d755e4d1ed79a0c54a279ac54d5d16b5b4ac5fa37fd8ab7862e4b8a7d7efa8",
+  "base_git": "5e804c8cd3406bc2704c745729d3b816222f353f",
+  "sha256_manifiesto_base": "65095900180a7b47f89cbe8e0e2de6bd248eb5b2f6bc5a882c62089678ad0320",
   "archivos": [
     {
       "ruta": ".gitattributes",
@@ -283,6 +283,11 @@
       "ruta": "alauda-programa.js",
       "bytes": 12039,
       "sha256": "6d2b2089ab9f9f2f622da130db4b8342942401f3c6707fdbc66f7e2d8cc6178b"
+    },
+    {
+      "ruta": "alauda-puntos.js",
+      "sha256": "882e47e68ee7a217960678ce276bded6f5d26a992379c4d275ea57684cc4aa5c",
+      "bytes": 8216
     },
     {
       "ruta": "alauda-rutas.js",
@@ -9166,8 +9171,8 @@
     },
     {
       "ruta": "index.html",
-      "bytes": 144360,
-      "sha256": "4647c2e835fe23825df1a09e70eba6dfd4a549bc73b90be30db1a00acd1aaecc"
+      "sha256": "2d0ef85d958a3d5ca8a5bb48916c98020100f4605753b0cede570f8b10d2337f",
+      "bytes": 144400
     },
     {
       "ruta": "informe-estado.js",
