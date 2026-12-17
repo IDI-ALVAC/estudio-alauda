@@ -9181,13 +9181,13 @@
     },
     {
       "ruta": "gis-core.js",
-      "bytes": 442819,
-      "sha256": "cfe16343e20f7c00841ea6bc625e113d2e8545c65cc7db08368e61d63c2ada07"
+      "bytes": 442861,
+      "sha256": "239c437cca8040de1eae708a0c3d0bece0ddf77877d94ed3fe3c6aa1832e96ac"
     },
     {
       "ruta": "index.html",
-      "bytes": 148052,
-      "sha256": "8d6a9c24e0163f12f078081e70bc2c7586cc5a30da123a3ab9755c10bee2d235"
+      "bytes": 148054,
+      "sha256": "e1564f6df79867b864aa2cb6cf7db08c8ceb178376f75223d5c6b476287b7649"
     },
     {
       "ruta": "informe-estado.js",

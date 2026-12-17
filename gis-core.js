@@ -5977,7 +5977,7 @@ function applyVisionFilters() {
 }
 
 refreshVisionCategoryCounts();
-setTimeout(loadVisionCapabilities, 1000);
+document.addEventListener('DOMContentLoaded', loadVisionCapabilities, {once:true});
 
 function fitVisionLayers() {
     const extent = ol.extent.createEmpty();
