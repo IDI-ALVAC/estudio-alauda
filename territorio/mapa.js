@@ -50,6 +50,7 @@ function profile(){
 function point(n){
   if(!Number.isInteger(n)||n<0||n>=data.puntos.length)return;
   index=n;el('fila').value=n+1;el('anterior').disabled=!n;el('siguiente').disabled=n===data.puntos.length-1;
+  if(el('seguir').checked)center=data.puntos[n].slice(0,2);
   const p=data.puntos[n],pk=p[4]===null?'PK sin acreditar':'PK '+p[4]+(p[5]===null?'':' + '+fmt(p[5],2)+' m');
   el('punto').textContent='Fila '+(n+1)+' · '+pk+' · Distancia en planta desde el inicio '+fmt(p[2])+' m'+(p[3]===null?'':' · Cota MDT5 '+fmt(p[3])+' m');
   const cursor=el('cursor');if(cursor){const x=6+838*p[2]/data.puntos.at(-1)[2];cursor.setAttribute('x1',x);cursor.setAttribute('x2',x)}
@@ -89,13 +90,13 @@ function clickMap(x,y){
 }
 function coords(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left-canvas.clientLeft,e.clientY-r.top-canvas.clientTop]}
 canvas.onpointerdown=e=>{if(!center)return;startDrag=[...coords(e),...center];dragged=false;canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(!startDrag)return;const [x,y]=coords(e),dx=x-startDrag[0],dy=y-startDrag[1];if(Math.hypot(dx,dy)>3)dragged=true;if(dragged){center=[startDrag[2]-dx/scale,startDrag[3]+dy/scale];draw()}};
+canvas.onpointermove=e=>{if(!startDrag)return;const [x,y]=coords(e),dx=x-startDrag[0],dy=y-startDrag[1];if(Math.hypot(dx,dy)>3)dragged=true;if(dragged){el('seguir').checked=false;center=[startDrag[2]-dx/scale,startDrag[3]+dy/scale];draw()}};
 canvas.onpointerup=e=>{if(!startDrag)return;startDrag=null;if(!dragged)clickMap(...coords(e))};canvas.onpointercancel=()=>{startDrag=null};
 canvas.addEventListener('wheel',e=>{if(!data)return;e.preventDefault();zoom(e.deltaY<0?1.3:1/1.3)},{passive:false});
 el('fondo').onchange=draw;el('mas').onclick=()=>zoom(1.7);el('menos').onclick=()=>zoom(1/1.7);
-el('todo').onclick=fit;el('centrar').onclick=()=>{center=data.puntos[index].slice(0,2);scale=Math.max(scale,.65);draw()};
-el('fila').onchange=()=>{point(el('fila').valueAsNumber-1);if(!data.sincronizado)enviar()};
-el('anterior').onclick=()=>{point(index-1);if(!data.sincronizado)enviar()};el('siguiente').onclick=()=>{point(index+1);if(!data.sincronizado)enviar()};
+el('todo').onclick=()=>{el('seguir').checked=false;fit()};el('centrar').onclick=()=>{center=data.puntos[index].slice(0,2);scale=Math.max(scale,.65);draw()};
+el('fila').onchange=()=>{point(el('fila').valueAsNumber-1);if(!data.sincronizado||el('seguir').checked)enviar()};
+el('anterior').onclick=()=>{point(index-1);if(!data.sincronizado||el('seguir').checked)enviar()};el('siguiente').onclick=()=>{point(index+1);if(!data.sincronizado||el('seguir').checked)enviar()};
 el('vincular').onclick=enviar;el('tramo').onclick=tramo;
 function visRows(){
   visRequest++;visMode=false;visPoints=[];el('vis-estado').textContent='';el('vis-puntos').setAttribute('aria-pressed','false');
@@ -136,7 +137,15 @@ el('vis-calcular').onclick=async()=>{
 };
 el('medir').onclick=()=>{if(visMode)visRows();measuring=!measuring;el('medir').setAttribute('aria-pressed',String(measuring));el('ayuda').textContent=measuring?'Pulse dos puntos en el mapa para medir su separación horizontal.':'Pulse sobre la traza para elegir una posición. Arrastre para desplazar el mapa.'};
 el('borrar').onclick=()=>{selection=[];el('medida').textContent='';el('borrar').hidden=true;draw()};
-let pending;
+let pending,cenitalPendiente=false;
+el('seguir').onchange=()=>{if(el('seguir').checked)el('centrar').click()};
+function cenital(){
+  if(!data){cenitalPendiente=true;return}
+  if(data.cobertura.ortofoto)el('fondo').value='ortofoto';
+  el('seguir').checked=true;el('centrar').click();
+  el('mapa').scrollIntoView({block:'center'});
+}
+window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.tipo==='alauda-cenital'&&e.data.carretera===road)cenital()});
 function context(m){if(!data){pending=m;return}const n=data.sincronizado?m.fotograma:m.fila-1;if(Number.isInteger(n)&&n!==index)point(n)}
 window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.tipo==='alauda-contexto'&&e.data.carretera===road)context(e.data)});
 async function load(){
@@ -149,7 +158,9 @@ async function load(){
   el('credito').textContent='Ortofoto PNOA y cartografía ráster © Instituto Geográfico Nacional de España · CC BY 4.0 · ETRS89 / UTM 30N. Distancias en planta.';
   for(const id of ['fila','desde','hasta','vis-a','vis-b'])el(id).max=n;el('hasta').value=n;
   el('vincular').hidden=!data.sincronizado||parent===window;
+  el('seguir').disabled=false;el('seguir-texto').textContent=data.sincronizado?'Seguir cámara':'Seguir fila de planta';
   profile();fit();point(0);context(pending||{fotograma:Number(q.get('fotograma')||0),fila:Number(q.get('fila')||1)});tramo();
+  if(cenitalPendiente)cenital();
   new ResizeObserver(()=>{if(canvas.clientWidth>0&&canvas.clientHeight>0){if(center)draw();else fit()}}).observe(canvas);
 }
 load().catch(e=>{el('estado').textContent=e.message});

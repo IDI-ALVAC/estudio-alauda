@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "series": {
+    "M-612": {
+      "resumen": "1.462 fotos de 360° en un montaje de 19 capítulos a 2 fotos/s. El tiempo es el del montaje. Sin audio de cámara.",
+      "fecha": "Fecha de la serie según el identificador de Alauda · 11/08/2026",
+      "posicion": "Cada foto tiene posición de cámara. El proveedor no indica PK.",
+      "analisis": "V2 analizó 295 fotos de las 1.462. El localizador de señales se probó en 5 de ellas. Varias fichas pueden corresponder al mismo elemento.",
+      "fotos": 1462,
+      "capitulos": 19,
+      "filas": 1462,
+      "vinculadas": 1462,
+      "fichas": 1770,
+      "procesadasV2": 295,
+      "procesadasOptico": 5,
+      "muestreo": {
+        "paso": 5,
+        "adicionales": [
+          1096,
+          1461
+        ],
+        "optico": [
+          0,
+          365,
+          730,
+          1096,
+          1461
+        ],
+        "inventario": [
+          0,
+          185,
+          365,
+          550,
+          730,
+          915,
+          1096,
+          1280,
+          1461
+        ]
+      },
+      "categorias": [
+        {
+          "nombre": "Firmes",
+          "procesadas": 295,
+          "conPropuesta": 20,
+          "propuestas": 21,
+          "fichas": 21,
+          "fuente": "V2 en vista frontal, con recuadros.",
+          "inventario": 0,
+          "revision": 0
+        },
+        {
+          "nombre": "Señalización",
+          "procesadas": 5,
+          "conPropuesta": 3,
+          "propuestas": 7,
+          "fichas": 23,
+          "fuente": "Localizador óptico en tres vistas. Inventario visual de 12 observaciones en 9 fotos revisadas y 4 anotaciones adicionales.",
+          "inventario": 12,
+          "revision": 4
+        },
+        {
+          "nombre": "Marcas Viales",
+          "procesadas": 295,
+          "conPropuesta": 281,
+          "propuestas": 859,
+          "fichas": 864,
+          "fuente": "V2 en vista frontal, con contornos de pintura.",
+          "inventario": 0,
+          "revision": 5
+        },
+        {
+          "nombre": "Contención y balizamiento",
+          "procesadas": 295,
+          "conPropuesta": 261,
+          "propuestas": 859,
+          "fichas": 862,
+          "fuente": "V2 en tres vistas, con recuadros.",
+          "inventario": 0,
+          "revision": 3
+        }
+      ]
+    },
+    "N-630": {
+      "resumen": "523 fotos de 360° en un montaje de 3 capítulos a 5 fotos/s. El tiempo es el del montaje. Sin audio de cámara.",
+      "fecha": "Fecha de la serie según el identificador de Alauda · 17/11/2026",
+      "posicion": "Cada foto tiene posición de cámara y PK del proveedor, del 93+620 al 95+725.",
+      "analisis": "V2 analizó 108 fotos de las 523. El localizador de señales se probó en 5 de ellas. Varias fichas pueden corresponder al mismo elemento.",
+      "fotos": 523,
+      "capitulos": 3,
+      "filas": 523,
+      "vinculadas": 523,
+      "fichas": 593,
+      "procesadasV2": 108,
+      "procesadasOptico": 5,
+      "muestreo": {
+        "paso": 5,
+        "adicionales": [
+          261,
+          392,
+          522
+        ],
+        "optico": [
+          0,
+          130,
+          261,
+          392,
+          522
+        ],
+        "inventario": [
+          0,
+          65,
+          130,
+          195,
+          261,
+          325,
+          392,
+          455,
+          522
+        ]
+      },
+      "categorias": [
+        {
+          "nombre": "Firmes",
+          "procesadas": 108,
+          "conPropuesta": 9,
+          "propuestas": 10,
+          "fichas": 10,
+          "fuente": "V2 en vista frontal, con recuadros.",
+          "inventario": 0,
+          "revision": 0
+        },
+        {
+          "nombre": "Señalización",
+          "procesadas": 5,
+          "conPropuesta": 1,
+          "propuestas": 2,
+          "fichas": 14,
+          "fuente": "Localizador óptico en tres vistas. Inventario visual de 9 observaciones en 9 fotos revisadas y 3 anotaciones adicionales.",
+          "inventario": 9,
+          "revision": 3
+        },
+        {
+          "nombre": "Marcas Viales",
+          "procesadas": 108,
+          "conPropuesta": 108,
+          "propuestas": 456,
+          "fichas": 461,
+          "fuente": "V2 en vista frontal, con contornos de pintura.",
+          "inventario": 0,
+          "revision": 5
+        },
+        {
+          "nombre": "Contención y balizamiento",
+          "procesadas": 108,
+          "conPropuesta": 61,
+          "propuestas": 103,
+          "fichas": 108,
+          "fuente": "V2 en tres vistas, con recuadros.",
+          "inventario": 0,
+          "revision": 5
+        }
+      ]
+    },
+    "CU-V-3321": {
+      "resumen": "3.504 fotos de 360° en un montaje de 16 capítulos a 5 fotos/s. El tiempo es el del montaje. Sin audio de cámara.",
+      "fecha": "Fecha de la serie según el identificador de Alauda · 04/05/2022",
+      "posicion": "Planta independiente del vídeo. Hay 3.502 filas para 3.504 fotos, sin correspondencia acreditada. Los PK 0+002 a 11+007 solo sirven para consultar el mapa. Hay PK repetidos y 122 retrocesos entre filas.",
+      "analisis": "V2 analizó 705 fotos de las 3.504. El localizador de señales se probó en 5 de ellas. Varias fichas pueden corresponder al mismo elemento.",
+      "fotos": 3504,
+      "capitulos": 16,
+      "filas": 3502,
+      "vinculadas": 0,
+      "fichas": 2218,
+      "procesadasV2": 705,
+      "procesadasOptico": 5,
+      "muestreo": {
+        "paso": 5,
+        "adicionales": [
+          876,
+          1752,
+          2627,
+          3503
+        ],
+        "optico": [
+          0,
+          876,
+          1752,
+          2627,
+          3503
+        ],
+        "inventario": [
+          0,
+          440,
+          876,
+          1315,
+          1752,
+          2190,
+          2627,
+          3065,
+          3270,
+          3320,
+          3360,
+          3425,
+          3503
+        ]
+      },
+      "categorias": [
+        {
+          "nombre": "Firmes",
+          "procesadas": 705,
+          "conPropuesta": 221,
+          "propuestas": 272,
+          "fichas": 274,
+          "fuente": "V2 en vista frontal, con recuadros.",
+          "inventario": 0,
+          "revision": 2
+        },
+        {
+          "nombre": "Señalización",
+          "procesadas": 5,
+          "conPropuesta": 0,
+          "propuestas": 0,
+          "fichas": 10,
+          "fuente": "Localizador óptico en tres vistas. Inventario visual de 7 observaciones en 13 fotos revisadas y 3 anotaciones adicionales.",
+          "inventario": 7,
+          "revision": 3
+        },
+        {
+          "nombre": "Marcas Viales",
+          "procesadas": 705,
+          "conPropuesta": 653,
+          "propuestas": 1784,
+          "fichas": 1789,
+          "fuente": "V2 en vista frontal, con contornos de pintura.",
+          "inventario": 0,
+          "revision": 5
+        },
+        {
+          "nombre": "Contención y balizamiento",
+          "procesadas": 705,
+          "conPropuesta": 137,
+          "propuestas": 145,
+          "fichas": 145,
+          "fuente": "V2 en tres vistas, con recuadros.",
+          "inventario": 0,
+          "revision": 0
+        }
+      ]
+    }
+  }
+}

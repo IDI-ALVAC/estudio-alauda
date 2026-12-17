@@ -686,7 +686,7 @@ function presentAutomaticImage(video,time,enabled) {
     let frame;
     try {
         frame=new VideoFrame(video);
-        const pts=frame.timestamp/1e6;
+        const pts=video.alaudaPts ? video.alaudaPts(frame.timestamp/1e6) : frame.timestamp/1e6;
         if (!Number.isFinite(pts) || !frame.displayWidth || !frame.displayHeight ||
                 frame.rotation || frame.flip || !video.clientWidth || !video.clientHeight ||
                 Math.abs(frame.displayWidth*video.videoHeight-frame.displayHeight*video.videoWidth)>

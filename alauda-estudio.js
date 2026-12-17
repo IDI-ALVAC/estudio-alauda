@@ -34,7 +34,7 @@
         if(!f)return;
         if(contenedor && f.sincronizado)GemeloRecorridoLigero.sincronizar(contenedor,VIDEO.el.currentTime);
         if(mapaPNOA?.contentWindow)mapaPNOA.contentWindow.postMessage({tipo:'alauda-contexto',carretera:f.road,
-            fotograma:Math.min(f.traza.length-1,Math.floor(VIDEO.el.currentTime*f.fps+1e-8)),fila:filaManual},location.origin);
+            fotograma:f.sincronizado?Math.min(f.traza.length-1,Math.floor(VIDEO.el.currentTime*f.fps+1e-8)):null,fila:filaManual},location.origin);
     }
     function gemelo(){
         const f=AlaudaPrograma.ficha;if(!f){showToast('Espera a que se cargue la carretera.');return;}
@@ -57,8 +57,8 @@
         if(mapaPNOA){restoreMinimizedWindow(id('pnoa-reference-window'));return;}
         const panel=crearVentana('Terreno PNOA · '+f.road,'pnoa');
         mapaPNOA=document.createElement('iframe');mapaPNOA.title='PNOA, cartografía y medición · '+f.road;
-        mapaPNOA.src='territorio/index.html?'+new URLSearchParams({carretera:f.road,
-            fotograma:Math.floor(VIDEO.el.currentTime*f.fps),fila:filaManual});
+        mapaPNOA.src='territorio/index.html?v=20261217-alauda&'+new URLSearchParams({carretera:f.road,
+            fotograma:f.sincronizado?Math.floor(VIDEO.el.currentTime*f.fps+1e-8):null,fila:filaManual});
         mapaPNOA.addEventListener('load',contexto);panel.append(mapaPNOA);
     }
     window.addEventListener('message',e=>{
@@ -159,7 +159,15 @@
             const boton=id('btn-station-map');boton.disabled=false;
             boton.textContent='Parámetros de la estación';boton.onclick=pnoa;
             id('study-visibility-panel').hidden=false;
-            VisibilidadTrazado.mount(id('study-visibility'),f.road);
+            const panel=id('study-visibility'),consulta=document.createElement('button');
+            consulta.className='f-btn secondary';consulta.type='button';consulta.textContent='Consultar intervisibilidad en PNOA';
+            consulta.onclick=()=>{
+                pnoa();
+                const mostrar=()=>{const bloque=mapaPNOA?.contentDocument?.getElementById('intervisibilidad');
+                    if(!bloque)return false;bloque.open=true;bloque.scrollIntoView({block:'nearest'});return true;};
+                if(!mostrar())mapaPNOA?.addEventListener('load',mostrar,{once:true});
+            };
+            panel.replaceChildren('El MDT5 permite comprobar la línea de visión entre dos puntos del terreno. Sin rasante contrastada, obstáculos ni accesos medidos, no se puede determinar la visibilidad vial de parada, cruce o adelantamiento.',consulta);
             const campo=id('vp-speed-field'); if(campo)campo.title='La serie tiene reloj de montaje. Velocidad de circulación sin medir.';
             if(!f.sincronizado)id('video-status').textContent='3.502 filas de planta y 3.504 fotografías · sin correspondencia acreditada.';
         });
@@ -174,6 +182,13 @@
             for(const hijo of caja.children)hijo.hidden=hijo!==nota && hijo!==botonVoz;
         }
     }
-    window.AlaudaEstudio={gemelo,pnoa,informe,cerrar};
+    function cenital(){
+        pnoa();
+        if(!mapaPNOA)return;
+        const abrir=()=>mapaPNOA?.contentWindow?.postMessage({tipo:"alauda-cenital",carretera:AlaudaPrograma.ficha?.road},location.origin);
+        if(mapaPNOA.contentDocument?.getElementById("fondo"))abrir();
+        else mapaPNOA.addEventListener("load",abrir,{once:true});
+    }
+    window.AlaudaEstudio={gemelo,pnoa,cenital,informe,cerrar};
     document.addEventListener('DOMContentLoaded',iniciar,{once:true});
 })();

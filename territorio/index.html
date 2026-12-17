@@ -7,6 +7,7 @@
 <p id="estado" role="status">Cargando el corredor local…</p>
 <fieldset><label>Fondo<select id="fondo"><option value="ortofoto">Ortofoto PNOA</option><option value="mapa">Mapa IGN</option><option value="planta">Planta del proveedor</option></select></label>
 <button id="todo">Ver recorrido completo</button><button id="centrar">Centrar posición</button>
+<label style="display:flex;align-items:center"><input type="checkbox" id="seguir" disabled><span id="seguir-texto">Seguir posición</span></label>
 <button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button>
 <button id="medir" aria-pressed="false">Medir dos puntos</button><button id="borrar" hidden>Borrar medida</button></fieldset>
 <p id="ayuda">Pulse sobre la traza para elegir una posición. Arrastre para desplazar el mapa.</p>
@@ -30,4 +31,4 @@
 <small>MDT5 del IGN, ETRS89 / UTM 30N. La malla representa el terreno desnudo. Edificios, vegetación, vehículos y estructuras pueden modificar la visibilidad real.</small></details>
 <details><summary>Medir a lo largo del trazado</summary>
 <fieldset><label>Desde la fila<input id="desde" type="number" min="1" value="1"></label><label>Hasta la fila<input id="hasta" min="1" type="number"></label><button id="tramo">Medir tramo</button></fieldset><output id="longitud"></output></details>
-</main><script src="intervisibilidad.js"></script><script src="mapa.js"></script></html>
+</main><script src="intervisibilidad.js"></script><script src="mapa.js?v=20261217-alauda"></script></html>

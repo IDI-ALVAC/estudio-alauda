@@ -165,6 +165,10 @@
     const campos=actualizarCamposVideo;
     actualizarCamposVideo=(t,vel,pk,distancia)=>{
         campos(t,vel,pk,distancia);
+        if(ficha&&Number.isFinite(t)){
+            const foto=Math.min(ficha.fotogramas,Math.max(1,Math.floor(t*ficha.fps+1e-6)+1));
+            el('vp-speed-value').textContent=foto+' / '+ficha.fotogramas;
+        }
         const entrada=el('vp-pk-input');
         if(entrada && ficha) entrada.placeholder='PK sin confirmar';
     };

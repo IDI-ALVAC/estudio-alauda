@@ -3456,7 +3456,7 @@ function retryPausedVideoPresentation() {
             try {
                 // Sin timestamp explícito, VideoFrame conserva el PTS de la imagen que entrega el vídeo.
                 frame = new VideoFrame(video);
-                timestamp = frame.timestamp;
+                timestamp = video.alaudaPts ? video.alaudaPts(frame.timestamp/1e6)*1e6 : frame.timestamp;
             } catch (_) {
                 // El reproductor puede tardar en entregar la imagen tras seeked.
             } finally {
@@ -5445,7 +5445,7 @@ function syncSignOverlay(mediaTime) {
         node.style.width = w + 'px'; node.style.height = h + 'px'; node.style.borderColor = color;
         node._caption.style.background = color;
         const caption = boxes.length > 1 ? `${label} · ${boxes.length} cajas` : label;
-        node._caption.style.display = boxIndex === captionIndex ? 'block' : 'none';
+        node._caption.style.display = boxIndex === captionIndex && verEtiquetado('senales') ? 'block' : 'none';
         if (node._caption.textContent !== caption) node._caption.textContent = caption;
         node.setAttribute('role', 'img');
         node.setAttribute('aria-label', boxes.length > 1 ? `${label}, caja ${boxIndex + 1} de ${boxes.length}` : label);

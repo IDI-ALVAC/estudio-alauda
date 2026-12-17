@@ -1587,7 +1587,7 @@
     .station-parameters strong { color: var(--text0); font-weight: 600; font-variant-numeric: tabular-nums; }
     .station-parameters small { color: var(--text1); margin-inline-start: .35em; }
     </style>
-<link rel="stylesheet" href="alauda.css"></head>
+<link rel="stylesheet" href="alauda.css"><link rel="stylesheet" href="recorrido-alauda.css?v=20261217-alauda"><link rel="stylesheet" href="fichas-alauda.css?v=20261217-alauda"></head>
 <body>
 <div id="shell">
 
@@ -2066,6 +2066,7 @@
                         <div id="video-status" style="margin-top:10px;padding:8px;background:var(--bg3);
                              border-radius:5px;font-size:11px;color:var(--text1);display:none;line-height:1.5;"></div>
 
+                        <details id="cobertura-alauda" hidden><summary>Cobertura del recorrido</summary><div class="sec-hint"></div></details>
                         <div id="video-demo-box" hidden style="margin-top:8px;display:none;">
                             <p class="sec-hint" style="color:var(--warning);margin-bottom:6px;">
                                 <i class="fa-solid fa-triangle-exclamation"></i>
@@ -2087,12 +2088,46 @@
                             <button type="button" class="alauda-origen" id="vision-count-origin" title="Datos y revisión de las categorías" aria-haspopup="dialog" aria-controls="study-vision-details" onclick="openStudyVisionDetails()">Categorías</button>
                         </div>
                         <div id="vision-layers" role="group" aria-labelledby="vision-count-origin">
-                            <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-firmes" onchange="setVisionCategoryVisibility('firmes', this.checked, {allTypes:true})"> Firmes <span id="vision-count-firmes">—</span></label><button type="button" id="vision-export-firmes" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('firmes')" title="Exportar Firmes" aria-label="Exportar Firmes" disabled><i class="fa-solid fa-download"></i></button></div>
-                            <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-senales" onchange="setVisionCategoryVisibility('senales', this.checked, {allTypes:true})"> Señalización <span id="vision-count-senales">—</span></label><button type="button" id="vision-export-senales" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('senales')" title="Exportar Señalización" aria-label="Exportar Señalización" disabled><i class="fa-solid fa-download"></i></button></div>
-                            <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-marcas_viales" onchange="setVisionCategoryVisibility('marcas_viales', this.checked, {allTypes:true})"> Marcas Viales <span id="vision-count-marcas_viales">—</span></label><button type="button" id="vision-export-marcas_viales" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('marcas_viales')" title="Exportar Marcas Viales" aria-label="Exportar Marcas Viales" disabled><i class="fa-solid fa-download"></i></button></div>
-                            <div class="study-layer-row"><label class="vision-option"><input type="checkbox" role="switch" id="vision-layer-contencion_balizamiento" onchange="setVisionCategoryVisibility('contencion_balizamiento', this.checked, {allTypes:true})"> Contención y balizamiento <span id="vision-count-contencion_balizamiento">—</span></label><button type="button" id="vision-export-contencion_balizamiento" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('contencion_balizamiento')" title="Exportar Contención y balizamiento" aria-label="Exportar Contención y balizamiento" disabled><i class="fa-solid fa-download"></i></button></div>
+                            <div class="study-layer-row">
+                                <label class="vision-option">
+                                    <input type="checkbox" role="switch" id="vision-layer-firmes" onchange="setVisionCategoryVisibility('firmes', this.checked, {allTypes:true})">
+                                    <span class="study-layer-name">Firmes</span>
+                                    <span class="study-layer-count" id="vision-count-firmes">—</span>
+                                </label>
+                                <button type="button" id="vision-export-firmes" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('firmes')" title="Exportar Firmes" aria-label="Exportar Firmes" disabled><i class="fa-solid fa-download"></i></button>
+                                <button type="button" role="switch" class="vision-etiquetado" id="vision-etiquetado-firmes" aria-checked="false" aria-label="Ver etiquetado de Firmes" onclick="setVerEtiquetado('firmes', this.getAttribute('aria-checked')!=='true')">Ver etiquetado</button>
+                            </div>
+                            <div class="study-layer-row">
+                                <label class="vision-option">
+                                    <input type="checkbox" role="switch" id="vision-layer-senales" onchange="setVisionCategoryVisibility('senales', this.checked, {allTypes:true})">
+                                    <span class="study-layer-name">Señalización</span>
+                                    <span class="study-layer-count" id="vision-count-senales">—</span>
+                                </label>
+                                <button type="button" id="vision-export-senales" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('senales')" title="Exportar Señalización" aria-label="Exportar Señalización" disabled><i class="fa-solid fa-download"></i></button>
+                                <button type="button" role="switch" class="vision-etiquetado" id="vision-etiquetado-senales" aria-checked="false" aria-label="Ver etiquetado de Señalización" onclick="setVerEtiquetado('senales', this.getAttribute('aria-checked')!=='true')">Ver etiquetado</button>
+                            </div>
+                            <div class="study-layer-row">
+                                <label class="vision-option">
+                                    <input type="checkbox" role="switch" id="vision-layer-marcas_viales" onchange="setVisionCategoryVisibility('marcas_viales', this.checked, {allTypes:true})">
+                                    <span class="study-layer-name">Marcas Viales</span>
+                                    <span class="study-layer-count" id="vision-count-marcas_viales">—</span>
+                                </label>
+                                <button type="button" id="vision-export-marcas_viales" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('marcas_viales')" title="Exportar Marcas Viales" aria-label="Exportar Marcas Viales" disabled><i class="fa-solid fa-download"></i></button>
+                                <button type="button" role="switch" class="vision-etiquetado" id="vision-etiquetado-marcas_viales" aria-checked="false" aria-label="Ver etiquetado de Marcas Viales" onclick="setVerEtiquetado('marcas_viales', this.getAttribute('aria-checked')!=='true')">Ver etiquetado</button>
+                                <div class="alauda-marcas"><button class="f-btn secondary" type="button" id="alauda-mediciones" onclick="abrirMedicionFotograma()" title="Medir sobre el fotograma en píxeles">Mediciones estimadas</button><button class="f-btn secondary" type="button" id="alauda-camaras" onclick="FichasAlauda.verCamaras()">Ver cámaras</button></div>
+                            </div>
+                            <div class="study-layer-row">
+                                <label class="vision-option">
+                                    <input type="checkbox" role="switch" id="vision-layer-contencion_balizamiento" onchange="setVisionCategoryVisibility('contencion_balizamiento', this.checked, {allTypes:true})">
+                                    <span class="study-layer-name">Contención y balizamiento</span>
+                                    <span class="study-layer-count" id="vision-count-contencion_balizamiento">—</span>
+                                </label>
+                                <button type="button" id="vision-export-contencion_balizamiento" class="f-btn secondary study-layer-export" onclick="chooseStudyExport('contencion_balizamiento')" title="Exportar Contención y balizamiento" aria-label="Exportar Contención y balizamiento" disabled><i class="fa-solid fa-download"></i></button>
+                                <button type="button" role="switch" class="vision-etiquetado" id="vision-etiquetado-contencion_balizamiento" aria-checked="false" aria-label="Ver etiquetado de Contención y balizamiento" onclick="setVerEtiquetado('contencion_balizamiento', this.getAttribute('aria-checked')!=='true')">Ver etiquetado</button>
+                            </div>
                         </div>
-                        <div id="study-download-ready"></div>
+                        <button id="abrir-revisor-clases" class="f-btn secondary" type="button"
+        aria-controls="study-vision-details" onclick="openStudyVisionDetails()">Revisar detecciones</button><div id="study-download-ready"></div>
                         <div id="vision-catalog-error" role="alert" class="sec-hint"></div>
                         <div id="vision-error" role="alert" class="sec-hint"></div>
                         <dialog id="study-export-picker" aria-labelledby="study-export-title">
@@ -2307,7 +2342,7 @@
                         <button id="study-measure-frame" class="f-btn secondary" onclick="abrirMedicionFotograma()"><i class="fa-solid fa-ruler"></i> Medir sobre fotograma</button>
                         <div id="study-station-map" class="sec-hint" role="region" aria-label="Consulta de estaciones"></div>
                         <details id="study-visibility-panel" hidden>
-                            <summary>Visibilidad de parada, cruce y adelantamiento</summary>
+                            <summary>Visibilidad sobre el terreno</summary>
                             <div id="study-visibility" class="sec-hint"></div>
                         </details>
                         
@@ -2315,6 +2350,7 @@
                         
                         </details>
                         <details><summary>PNOA</summary>
+                        <button id="alauda-cenital" type="button" class="f-btn secondary" onclick="AlaudaEstudio.cenital()">Vista cenital PNOA</button>
                         <button id="btn-pnoa-reference" class="f-btn secondary" onclick="openPnoaReference()">Abrir terreno PNOA</button>
                         </details>
                         
@@ -2490,7 +2526,7 @@
                 <i class="fa-solid fa-video" style="color:var(--accent)"></i>
                 <span id="vp-title">Vídeo georreferenciado</span>
             </div>
-            <video id="vp-video" controls preload="metadata"></video>
+            <video id="vp-video" controls playsinline preload="metadata"></video>
             <form id="vp-seek-form" novalidate>
                 <label for="vp-seek-time">Tiempo (s)</label>
                 <input id="vp-seek-time" type="text" inputmode="decimal" placeholder="—" title="Tiempo actual. Escribe un segundo y pulsa Ir."
@@ -2499,7 +2535,7 @@
                 <button id="vp-measure-frame" type="button" onclick="abrirMedicionFotograma()" title="Medir sobre una imagen con geometría del gemelo">Medir</button>
                 <span id="vp-seek-feedback" role="status" aria-live="polite"></span>
             </form>
-            <div id="vp-speed-field"><span id="vp-speed-label">Velocidad (km/h)</span><span id="vp-speed-value" aria-labelledby="vp-speed-label">—</span></div>
+            <div id="vp-speed-field"><span id="vp-speed-label">Foto</span><button id="vp-speed-value" type="button" title="Explorar la foto actual en 360°" onclick="document.getElementById(&quot;alauda-foto-360&quot;).click()">—</button></div>
             <form id="vp-pk-form" novalidate>
                 <label for="vp-pk-input">PK</label>
                 <input id="vp-pk-input" type="text" placeholder="—" title="PK actual. Escribe un PK y pulsa Ir." autocomplete="off" aria-describedby="vp-pk-feedback vp-pk-reference">
@@ -2606,18 +2642,18 @@
 <script src="lenguaje-tecnico.js"></script>
 <script src="gemelo-seleccion.js"></script>
 <script src="datos-trazado.js?v=20261118-parametros"></script>
-<script src="visibilidad-trazado.js?v=20261118-miguel"></script>
-<script src="gis-core.js?v=20261201-etiquetador-n110"></script>
+
+<script src="gis-core.js?v=20261217-alauda"></script>
 <script src="revision-visual.js?v=20261127-panel-va"></script>
 <script src="carriageway-inventory.js"></script>
 <script src="carriageway-surfaces.js"></script>
-<script src="automatic-video.js?v=20261127-panel-va"></script>
+<script src="automatic-video.js?v=20261217-alauda"></script>
 <script src="estudio-enlace.js"></script>
 <script src="cenital-view.js"></script>
 <script src="detection-view.js"></script>
 <script src="firme-tramos.js"></script>
 <script src="vision-tracking.js"></script>
-<script src="contencion-balizamiento.js"></script>
+<script src="contencion-balizamiento.js?v=20261217-alauda"></script>
 <script src="orden-mapa.js"></script>
 <script src="locucion.js?v=20261118-grabacion"></script>
 
@@ -2667,5 +2703,6 @@ async function mostrarDestinosDeEscritorio() {
 window.addEventListener('pywebviewready', mostrarDestinosDeEscritorio, {once:true});
 if (window.pywebview?.api) mostrarDestinosDeEscritorio();
 </script>
-<script src="pages-media.js"></script><script src="gemelo-recorrido-ligero.js"></script><script src="alauda-api.js"></script><script src="alauda-programa.js"></script><script src="alauda-estudio.js"></script><script src="alauda-panorama.js"></script><script src="alauda-puntos.js"></script><script src="voz-personal.js"></script></body>
+<script src="pages-media.js?v=20261217-alauda"></script><script src="gemelo-recorrido-ligero.js"></script><script src="alauda-api.js"></script><script src="alauda-programa.js?v=20261217-alauda"></script><script src="alauda-estudio.js?v=20261217-alauda"></script><script src="alauda-panorama.js"></script><script src="alauda-puntos.js"></script><script src="voz-personal.js"></script>
+<script src="recorrido-alauda.js?v=20261217-alauda"></script><script src="fichas-alauda.js?v=20261217-alauda"></script></body>
 </html>

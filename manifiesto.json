@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "estudio": "Alauda · programa de Estudio N-110",
   "ruta_publica": "https://idi-alvac.github.io/estudio-alauda/",
   "carreteras": [
@@ -246,8 +246,8 @@
     "audio": "Los tres montajes proceden de fotografías y carecen de audio de cámara.",
     "locucion": "Comentario personal grabado por la persona y conservado en su navegador."
   },
-  "base_git": "5e804c8cd3406bc2704c745729d3b816222f353f",
-  "sha256_manifiesto_base": "65095900180a7b47f89cbe8e0e2de6bd248eb5b2f6bc5a882c62089678ad0320",
+  "base_git": "716b25168831d63bdcdb97ea03a7d87a11db3b0f",
+  "sha256_manifiesto_base": "dab67f10af8be301f6a7b6ae32cb423f58eb0a26952dcfad58cd8ffee4445176",
   "archivos": [
     {
       "ruta": ".gitattributes",
@@ -271,8 +271,8 @@
     },
     {
       "ruta": "alauda-estudio.js",
-      "bytes": 11053,
-      "sha256": "6018fdbf9e3ee2a89730462b29a63b825b60757ac08a70fbb91bda5592fb5767"
+      "bytes": 12271,
+      "sha256": "2c24f08e160b76d4ed56dcdca6546318468142f446051fa91cc819c864f3765f"
     },
     {
       "ruta": "alauda-panorama.js",
@@ -281,13 +281,13 @@
     },
     {
       "ruta": "alauda-programa.js",
-      "bytes": 12039,
-      "sha256": "6d2b2089ab9f9f2f622da130db4b8342942401f3c6707fdbc66f7e2d8cc6178b"
+      "bytes": 12255,
+      "sha256": "6c9b3c9385f15de0b438c9150191668da7a152659ba1fced620dbf5f7dc8d371"
     },
     {
       "ruta": "alauda-puntos.js",
-      "sha256": "882e47e68ee7a217960678ce276bded6f5d26a992379c4d275ea57684cc4aa5c",
-      "bytes": 8216
+      "bytes": 8216,
+      "sha256": "882e47e68ee7a217960678ce276bded6f5d26a992379c4d275ea57684cc4aa5c"
     },
     {
       "ruta": "alauda-rutas.js",
@@ -8646,8 +8646,8 @@
     },
     {
       "ruta": "automatic-video.js",
-      "bytes": 50892,
-      "sha256": "52e54daa18cbb6d13e04225f0f975d91ae5740717f8338fd0777b79469fffa1c"
+      "bytes": 50949,
+      "sha256": "355a6d527fcde4d78dc530fe6882a7796f53ea1784f9bd49b9d39f0eba6c2847"
     },
     {
       "ruta": "barra-video.js",
@@ -9070,14 +9070,19 @@
       "sha256": "3c2ea566a88528915f339508e5bf303007c34eb22fd22a5ecb34f5a3c5ee40c0"
     },
     {
+      "ruta": "cobertura-alauda.json",
+      "bytes": 7187,
+      "sha256": "2ae0521f7337c94678c749c16dd520cb5164e01daaf8665264e1c1f7b9a5b45a"
+    },
+    {
       "ruta": "comparar-vistas.js",
       "bytes": 8746,
       "sha256": "9b3adb714cb1e48a8a20d817b2a58ce4c14a577b73cc636016191efd6416bf59"
     },
     {
       "ruta": "contencion-balizamiento.js",
-      "bytes": 87159,
-      "sha256": "2ad04006a905cda9db18aec143f543fef031633d2cd4d52bc935bab8588108de"
+      "bytes": 87781,
+      "sha256": "03b7f91b021c3f4601b83110afad67b71af4e9ee2a7925df89d1042dbe24c716"
     },
     {
       "ruta": "datos-nativos/CU-V-3321.json.gz",
@@ -9150,6 +9155,16 @@
       "sha256": "133431ed5abbbfe37f3af88c3457b0f5f18d1024ae0dfd64e70c8f6ae39a9e18"
     },
     {
+      "ruta": "fichas-alauda.css",
+      "bytes": 2472,
+      "sha256": "bf39c15e1c6693c3e271bb3f71731731b0964ab0461fce862bf80ee56cbb69d5"
+    },
+    {
+      "ruta": "fichas-alauda.js",
+      "bytes": 20328,
+      "sha256": "07991fd44a107722627bece09bed44bdd23ed82450b097a6a157e9d934fdedcc"
+    },
+    {
       "ruta": "firme-tramos.js",
       "bytes": 49572,
       "sha256": "193e5df7f52c69925f8ea9ce83331fb7c233343f488bad075f2066486b625cb3"
@@ -9166,13 +9181,13 @@
     },
     {
       "ruta": "gis-core.js",
-      "bytes": 442730,
-      "sha256": "dc806484e6f45ae018f80bb4db57a1bbc07ec729e4c40a4c60616dc335b33b60"
+      "bytes": 442819,
+      "sha256": "cfe16343e20f7c00841ea6bc625e113d2e8545c65cc7db08368e61d63c2ada07"
     },
     {
       "ruta": "index.html",
-      "sha256": "2d0ef85d958a3d5ca8a5bb48916c98020100f4605753b0cede570f8b10d2337f",
-      "bytes": 144400
+      "bytes": 148051,
+      "sha256": "c3ffafc8951f33ec7097530c8e1ac5558197a85dfeed0943d82f50c08543482d"
     },
     {
       "ruta": "informe-estado.js",
@@ -9531,13 +9546,23 @@
     },
     {
       "ruta": "pages-media.js",
-      "bytes": 5208,
-      "sha256": "aa012ee7d16d4003cf4a8490540ce44b2f9088432cb1aa8ea0e2a16261aa8b0c"
+      "bytes": 7708,
+      "sha256": "abe1efef85b42be049bc58385d6345dfd1ffb3d69aedf419c418c843f71f7c02"
     },
     {
       "ruta": "reconstruccion-estudio.js",
       "bytes": 10484,
       "sha256": "acc22f25fb9604db9c7b0e37fa4c68166ae49bc0c7b762efb3b4e20ac5baff7f"
+    },
+    {
+      "ruta": "recorrido-alauda.css",
+      "bytes": 4010,
+      "sha256": "c0ace84a84cdb76d96595f96caa2f19b826e7717c3ca1df1f7abc95d5b71f6a8"
+    },
+    {
+      "ruta": "recorrido-alauda.js",
+      "bytes": 7784,
+      "sha256": "85b1ca9fd7e8477ffd57ed7a8f581ef1170ae41bed6d8a87b13ec3d1801db935"
     },
     {
       "ruta": "revision-visual.js",
@@ -9566,8 +9591,8 @@
     },
     {
       "ruta": "territorio/index.html",
-      "bytes": 3967,
-      "sha256": "3e5afd868714cb5725090dd768482ea4465b3cde73434a28b19aeeeb8dbcb40b"
+      "bytes": 4133,
+      "sha256": "1132fc1ef7ac5bad741daffbd53fc8db4748ca14dfccc71d4bb707289cb55c8b"
     },
     {
       "ruta": "territorio/intervisibilidad.js",
@@ -9576,8 +9601,8 @@
     },
     {
       "ruta": "territorio/mapa.js",
-      "bytes": 13020,
-      "sha256": "b2264fabecb8aefc0035c7d373e170f82649a1b6c0a9904597a380fa1518b6a0"
+      "bytes": 13850,
+      "sha256": "27906ddf995e7951837e5fc65cfe8e1e8af8920d3815b3a9f105b23b64a2387f"
     },
     {
       "ruta": "territorio/recursos/CU-V-3321/0-mapa.jpg",
@@ -9934,5 +9959,7 @@
       "bytes": 19632,
       "sha256": "96b31157d7ac1ddfbba4978e7639e01f05234f6efb2c471486665fe9321ba3f9"
     }
-  ]
+  ],
+  "edicion": "2026-12-17",
+  "cobertura": "cobertura-alauda.json"
 }

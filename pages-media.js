@@ -14,13 +14,57 @@ window.AlaudaPages=(()=>{
         let datos=null,cap=null,objetivo=null,reanudar=false;
         let ultimoPausado=null;
         const nativo=()=>tiempo.get.call(video);
+        let solicitado=null;
+        const ajustarPts=t=>{
+            if(!datos || !cap || !Number.isFinite(t))return t;
+            const f=Math.round(t*datos.fps);
+            if(f<cap.primer_fotograma || f>=cap.primer_fotograma+cap.fotogramas)return t;
+            const objetivo=f/datos.fps;
+            return Math.abs(t-objetivo)<.0002?objetivo:t;
+        };
+        // VideoFrame informa del PTS local del capítulo. Solo vale para el recurso que se muestra.
+        video.alaudaPts=local=>cap && video.currentSrc===url(cap.src) ? ajustarPts(cap.inicio+local) : NaN;
+        function confirmarPausa(){
+            if(!datos || !cap || !video.paused || video.seeking || video.readyState<2 ||
+                typeof VideoFrame!=='function' || typeof rememberVideoPresentedFrame!=='function')return;
+            const origen=cap,valor=video.currentTime;
+            const fotograma=Math.min(datos.fotogramas-1,Math.floor(valor*datos.fps+1e-6));
+            let quedan=4;
+            function comprobar(){
+                if(cap!==origen || !video.paused || video.seeking || valor!==video.currentTime ||
+                    video.currentSrc!==url(origen.src))return;
+                let cuadro;
+                try{
+                    cuadro=new VideoFrame(video);
+                    const pts=video.alaudaPts(cuadro.timestamp/1e6);
+                    if(Number.isFinite(pts) && Math.abs(pts-fotograma/datos.fps)<.00001){
+                        if(videoOverlayTime()!==pts && rememberVideoPresentedFrame(video,pts))syncSignOverlay(pts);
+                        return;
+                    }
+                }catch(e){if(!cuadro && e.name!=="InvalidStateError")throw e;if(cuadro)throw e;}
+                finally{cuadro?.close();}
+                if(--quedan)setTimeout(comprobar,40);
+            }
+            comprobar();
+        }
+        for(const ev of ['loadeddata','seeked','pause'])video.addEventListener(ev,confirmarPausa);
+        const tiempoLeido=()=>{
+            const valor=(cap?.inicio||0)+nativo();
+            return video.paused && Number.isFinite(solicitado) && Math.abs(valor-solicitado)<.000003 ? solicitado : valor;
+        };
+        const inicioLocal=t=>{
+            const relativo=t-cap.inicio;
+            // Solo al saltar a un límite exacto. Evita la truncación de un microsegundo al restar tiempos.
+            if(relativo>0 && t<cap.fin && Math.abs(t*datos.fps-Math.round(t*datos.fps))<1e-8)return relativo+.000002;
+            return relativo;
+        };
         function mover(t,play=!video.paused){
             if(!datos || !Number.isFinite(t))return;
             ultimoPausado=null;
             t=Math.max(0,Math.min(datos.duracion,t));
-            const pieza=buscar(datos,t);
+            const pieza=buscar(datos,t);solicitado=t;
             if(pieza===cap && video.readyState>=1){
-                objetivo=null;tiempo.set.call(video,t-cap.inicio);
+                objetivo=null;tiempo.set.call(video,inicioLocal(t));
                 return;
             }
             objetivo=t;reanudar=play;cap=pieza;
@@ -29,7 +73,7 @@ window.AlaudaPages=(()=>{
         }
         video.addEventListener('loadedmetadata',()=>{
             if(!cap || objetivo===null || video.currentSrc!==url(cap.src))return;
-            const t=objetivo-cap.inicio;objetivo=null;
+            const t=inicioLocal(objetivo);objetivo=null;
             if(Math.abs(nativo()-t)>.0001)tiempo.set.call(video,t);
             if(reanudar){reanudar=false;video.play().catch(()=>{});}
         });
@@ -48,12 +92,12 @@ window.AlaudaPages=(()=>{
             if(sig){e.stopImmediatePropagation();mover(sig.inicio,true);}
         },true);
         Object.defineProperties(video,{
-            currentTime:{configurable:true,get:()=>datos?(objetivo??((cap?.inicio||0)+nativo())):nativo(),set:t=>mover(t)},
+            currentTime:{configurable:true,get:()=>datos?(objetivo??tiempoLeido()):nativo(),set:t=>mover(t)},
             duration:{configurable:true,get:()=>datos?.duracion??duracion.get.call(video)}
         });
         if(video.requestVideoFrameCallback){
             const pedir=video.requestVideoFrameCallback.bind(video);
-            video.requestVideoFrameCallback=fn=>pedir((now,meta)=>fn(now,{...meta,mediaTime:meta.mediaTime+(cap?.inicio||0)}));
+            video.requestVideoFrameCallback=fn=>pedir((now,meta)=>fn(now,{...meta,mediaTime:video.alaudaPts(meta.mediaTime)}));
         }
         selector.onchange=()=>{const c=datos?.capitulos[Number(selector.value)];if(c)mover(c.inicio);};
         return r=>{

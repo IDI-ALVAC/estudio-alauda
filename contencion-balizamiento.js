@@ -1424,6 +1424,14 @@ function syncVisionOverlay(mediaTime) {
         // Mantener los 2 px de borde: son parte del anclaje del SVG y del rótulo.
         node.style.borderColor=requiereMascara ? 'transparent' : color;
         node.style.boxShadow=requiereMascara ? 'none' : '';
+        // No dejar que un borde de dos píxeles imponga cuatro píxeles de anchura a un objeto muy pequeño.
+        const minima=Math.min(caja[2]*rect.vw,caja[3]*rect.vh)<4;
+        node.style.borderWidth=minima?'0px':'';
+        node.style.outline=minima&&!requiereMascara?'1px solid '+color:'';
+        if(hasMask&&minima){
+            node._mask.style.left=(-caja[0]*rect.vw)+'px';
+            node._mask.style.top=(-caja[1]*rect.vh)+'px';
+        }
         node._rotulo.style.borderLeftColor=color;
         node.dataset.geometry=hasMask ? 'segmentation' : 'bbox';
         const label=vaCbTextoRotulo(item,evaluacion,entry.origin,hasMask,tc);
@@ -1435,12 +1443,16 @@ function syncVisionOverlay(mediaTime) {
         node._rotulo.style.left='0px';node._rotulo.style.top='0px';node._rotulo.style.bottom='auto';
         node._context={item,video:VIDEO.currentName,load:VIDEO.loadGeneration||0,generation:VISION.generation,
             observations:VISION.observations};
+        visibles.add(node);
+        dibujadas++;
+        if (!verEtiquetado(vaCbCategoria(item))) {
+            node._guia.style.display=node._rotulo.style.display='none';
+            continue;
+        }
         const labelRect=node._rotulo.getBoundingClientRect?.();
         const width=labelRect?.width || node._rotulo.offsetWidth || Math.min(260,label.short.length*6+12);
         const height=labelRect?.height || node._rotulo.offsetHeight || 17;
         rotulos.push({node,x,y,width,height,text:label.short});
-        visibles.add(node);
-        dibujadas++;
     }
     for(const node of overlay._boxes.values()) if(!visibles.has(node)) node.style.display='none';
     if (dibujadas || mascaraNoDisponible) {
