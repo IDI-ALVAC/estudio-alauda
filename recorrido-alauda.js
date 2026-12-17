@@ -97,6 +97,8 @@ function setVerEtiquetado(category, visible) {
         p.append(texto);cuerpo.append(p);
     };
     function limpiar(){
+        // El indicador del puntero conserva el último lugar visitado hasta el siguiente movimiento.
+        el('coords-bar').textContent='Mueve el ratón sobre el mapa';
         clearTimeout(raf);destino=null;actual=-1;c=null;ficha=null;
         detalle.hidden=true;detalle.open=false;cuerpo.replaceChildren();
         barra.style.display='none';v.controls=true;

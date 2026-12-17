@@ -9186,8 +9186,8 @@
     },
     {
       "ruta": "index.html",
-      "bytes": 148051,
-      "sha256": "c3ffafc8951f33ec7097530c8e1ac5558197a85dfeed0943d82f50c08543482d"
+      "bytes": 148052,
+      "sha256": "8d6a9c24e0163f12f078081e70bc2c7586cc5a30da123a3ab9755c10bee2d235"
     },
     {
       "ruta": "informe-estado.js",
@@ -9561,8 +9561,8 @@
     },
     {
       "ruta": "recorrido-alauda.js",
-      "bytes": 7784,
-      "sha256": "85b1ca9fd7e8477ffd57ed7a8f581ef1170ae41bed6d8a87b13ec3d1801db935"
+      "bytes": 7956,
+      "sha256": "921463282917b09482fd88c66ffd15d03a76eb44a34c55a719501c6b95d8ee66"
     },
     {
       "ruta": "revision-visual.js",
