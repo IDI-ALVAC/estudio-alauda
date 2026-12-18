@@ -7,7 +7,7 @@
         contencion_balizamiento:'Contención y balizamiento'
     };
     const categoria = o => o.domain === 'contencion_balizamiento' ? o.domain : visionCategory(o.domain, o);
-    const nombre = o => vaCbRotulo(o);
+    const nombre = o => window.SenalesAlauda?.consulta(o)?.titulo || vaCbRotulo(o);
     const corto = (texto, limite) => texto.length > limite ? texto.slice(0,limite-1).trimEnd()+'…' : texto;
     const segundos = o => o.t.toFixed(2).replace('.', ',') + ' s';
     const origen = o => o.origen === 'Propuesta V2' ? 'Propuesta automática V2' : o.origen;
@@ -205,17 +205,24 @@
         if (coord) feature.setGeometry(new ol.geom.Point(coord));
         APP_STATE.selectedFeature = feature;
         const icono = PlantaAlauda.pictograma(o);
-        const titulo = icono ? 'R-301 · Límite 60 km/h' : nombre(o);
+        const lectura = window.SenalesAlauda?.consulta(o);
+        const titulo = nombre(o);
         showPopup(coord, titulo, '<section id="planta-ficha"></section>', buildPopupActions(o, coord, feature));
         if (revisionLateralActiva()) revisionLateralMarcar([{feature}]);
         const panel = el('planta-ficha');
         Object.assign(panel.dataset, {id:o.id, frame:o.frame, origen:o.origen, categoria:categoria(o), carretera:o.road});
         if (icono) {
-            const pictograma = new Image(54,54);
-            pictograma.src = icono;
-            pictograma.alt = titulo;
-            pictograma.className = 'alauda-pictograma';
-            panel.append(pictograma);
+            const tira = nuevo('div');
+            tira.style.cssText = 'display:flex;justify-content:center;gap:6px';
+            for (const src of [icono,...lectura.otros]) {
+                const pictograma = new Image(54,54);
+                pictograma.src = src;
+                pictograma.alt = src===icono ? titulo : lectura.nota;
+                pictograma.className = 'alauda-pictograma';
+                pictograma.style.cssText = 'margin:2px 0 4px;object-fit:contain';
+                tira.append(pictograma);
+            }
+            panel.append(tira);
         }
         el('popup-actions').prepend(boton('detection-video', 'Ver en vídeo', () => ir(o)));
         fotografia(panel, o);
@@ -225,7 +232,11 @@
             panel.append(linea);
         };
         fila('Nombre', titulo);
-        if (icono) fila('Margen', 'derecha');
+        if (lectura) {
+            fila('Revisión visual', lectura.nota);
+            if (lectura.margen) fila('Margen', lectura.margen);
+            fila(o.bbox ? 'Propuesta inicial' : 'Registro inicial', o.class_name);
+        }
         fila('Posición', coord ? 'GPS de cámara · posición del elemento sin medir' :
             'Sin posición GPS vinculada a la foto. Planta independiente del vídeo.');
         if (coord) {
@@ -247,8 +258,7 @@
             (desdeMapa && coord && a.lat === o.lat && a.lon === o.lon)) && (!desdeMapa || enCapa(a)));
         if (desdeMapa && !revisionLateralActiva()) {
             populateResults(iguales.map(a => {
-                const punto = new ol.Feature({...a, class_label:PlantaAlauda.pictograma(a) ?
-                    'R-301 · Límite 60 km/h' : nombre(a), estado_aparente:'Sin evaluar'});
+                const punto = new ol.Feature({...a, class_label:nombre(a), estado_aparente:'Sin evaluar'});
                 if (situada(a)) punto.setGeometry(new ol.geom.Point(posicion(a)));
                 return {feature:punto,layer:VISION.layers[a.group]};
             }));
@@ -299,7 +309,8 @@
         const fichas = PlantaAlauda.coincidentes(grupo).map(f => f.obs)
             .filter(o => actual(o) && situada(o) && enCapa(o));
         if (!fichas.length) return closePopup();
-        if (fichas.length === 1 || (!elegido && grupo.get('fichas').length === 1))
+        if (fichas.length === 1 || (!elegido && (grupo.get('fichas').length === 1 ||
+            (grupo.get('alauda_tipo')==='senales' && !grupo.get('alauda_resumen')))))
             return ficha(fichas[0], fichas.length > 1 ? grupo : null, true);
         cancelDetectionPopup();
         el('study-vision-details').close();
@@ -352,7 +363,7 @@
             if (filtro.value ? filtro.value !== categoria(o) : activos && !enCapa(o)) return false;
             if (!busqueda) return true;
             if (/^f?\d{1,5}$/.test(busqueda)) return o.frame === Number(busqueda.replace('f', ''));
-            return [nombre(o), o.id, origen(o), segundos(o), pk(o)].join(' ').toLocaleLowerCase('es').includes(busqueda);
+            return [nombre(o), o.class_name, o.id, origen(o), segundos(o), pk(o)].join(' ').toLocaleLowerCase('es').includes(busqueda);
         }).sort(porTiempo);
         const total = registros.length;
         pagina = Math.min(pagina, Math.max(0, Math.ceil(total / tamano)-1));

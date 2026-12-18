@@ -246,8 +246,8 @@
     "audio": "Los tres montajes proceden de fotografías y carecen de audio de cámara.",
     "locucion": "Comentario personal grabado por la persona y conservado en su navegador."
   },
-  "base_git": "ca63505e66f371c06dca1df2e03e4529248d68af",
-  "sha256_manifiesto_base": "8f5fbf37c2dc16fb95e967fe3693592f177d5909c19ea5b89b0b8444be565b6c",
+  "base_git": "adb44da83a8edea499e5e25bb6063d309235691c",
+  "sha256_manifiesto_base": "3cb6c37d7faa75368c831faffae808adb0be6ccbeaaaebf83b68d977ab90a231",
   "archivos": [
     {
       "ruta": ".gitattributes",
@@ -286,8 +286,8 @@
     },
     {
       "ruta": "alauda-puntos.js",
-      "bytes": 16417,
-      "sha256": "03f26322751dfa2533c60062988c05eb2d757f7f16dd6a47a931f2c7d99404fd"
+      "bytes": 17640,
+      "sha256": "4f9ccb922f74063199942b970a367f6c488504f126018e6f81d6a03783d94ff3"
     },
     {
       "ruta": "alauda-rutas.js",
@@ -9081,8 +9081,8 @@
     },
     {
       "ruta": "contencion-balizamiento.js",
-      "bytes": 94796,
-      "sha256": "d486c8d1c70861ba55154ec1c4b5d7e650004c64f0a5af9aeb6b5513e4ea1a17"
+      "bytes": 95569,
+      "sha256": "21e9b623734c0d735abf370a4bbef5d1158dd001155d6a6509f52d11d8cd7152"
     },
     {
       "ruta": "datos-nativos/CU-V-3321.json.gz",
@@ -9161,8 +9161,8 @@
     },
     {
       "ruta": "fichas-alauda.js",
-      "bytes": 23760,
-      "sha256": "8562349cf13569e0f613c730119ee16572f9ca2979dcd557de90f1f1c41ff27a"
+      "bytes": 24388,
+      "sha256": "8b70c0a86264169482d32c777fda72ae55a09c3e51d53d63784e9b54d448b26a"
     },
     {
       "ruta": "firme-tramos.js",
@@ -9186,8 +9186,8 @@
     },
     {
       "ruta": "index.html",
-      "bytes": 147898,
-      "sha256": "6b71aeec7780857f3c5869d433ab2db14a735993b8b46bfe51e75741231c06ad"
+      "bytes": 147961,
+      "sha256": "8745132826068639ce6342f75bd7175c86e453bda1e11d1e3cfc261722b69df3"
     },
     {
       "ruta": "informe-estado.js",
@@ -9331,8 +9331,8 @@
     },
     {
       "ruta": "leyendas-alauda.js",
-      "bytes": 5274,
-      "sha256": "8caf0167089bd49b5989df32b2070415d2b6216f73ae06c93f8daac30c4e019c"
+      "bytes": 5301,
+      "sha256": "07f86e7dc96be8e989ab1f94dccfc5d4acbad5192fc75f2d3ca8b34712d55278"
     },
     {
       "ruta": "locucion.js",
@@ -9555,9 +9555,114 @@
       "sha256": "abe1efef85b42be049bc58385d6345dfd1ffb3d69aedf419c418c843f71f7c02"
     },
     {
+      "ruta": "planta-alauda/cartel.svg",
+      "bytes": 232,
+      "sha256": "363c84be9892609511d03cc88d0e4b99cf51a0350d5c21de1916921543b96fa3"
+    },
+    {
+      "ruta": "planta-alauda/circular.svg",
+      "bytes": 296,
+      "sha256": "8047adfb540dda0f5319a66b8b0c787fe2fc052eaa0fdccd4b51ad6abe402c10"
+    },
+    {
+      "ruta": "planta-alauda/flecha.svg",
+      "bytes": 291,
+      "sha256": "6cbe6ed866c38ef23f9f06bab0e6dcefeffdcf61c4b662c9042871327796ab5a"
+    },
+    {
+      "ruta": "planta-alauda/orientacion.svg",
+      "bytes": 273,
+      "sha256": "45581b36fbcde305735bb85ca63b4aec8cad2369d78b1d8ab8cc49b028ecdaff"
+    },
+    {
+      "ruta": "planta-alauda/p13b.png",
+      "bytes": 32249,
+      "sha256": "bc1a01d75be059d342727018dc8b5186759d4940de4e4b7b26ac3bfb043bfad6"
+    },
+    {
+      "ruta": "planta-alauda/p14b.png",
+      "bytes": 31784,
+      "sha256": "d99a2139f5168a847ff0761853ec2f0955002b0301d0ea918846f93ae30bd9b4"
+    },
+    {
+      "ruta": "planta-alauda/p34.png",
+      "bytes": 34600,
+      "sha256": "7bb2710fdc25f40dba6027c6403356295488adde6af2044f6d3d36e12b0ddabb"
+    },
+    {
+      "ruta": "planta-alauda/r1.png",
+      "bytes": 23766,
+      "sha256": "0c6e3ed94c7c4c79c4f104121e8197fd0ae1918161e147ec2f1535a401b6e189"
+    },
+    {
+      "ruta": "planta-alauda/r101.png",
+      "bytes": 21894,
+      "sha256": "784d957414ecf7ec3759554c9092f7872f069acc541cf5c3fb0b7d82efeb7d33"
+    },
+    {
+      "ruta": "planta-alauda/r300-90.svg",
+      "bytes": 588,
+      "sha256": "292df1c684f4ff8c4ecb95c75be0f330d35ccf57baea7512c87c8b432e6a66b0"
+    },
+    {
+      "ruta": "planta-alauda/r301-50.png",
+      "bytes": 18439,
+      "sha256": "c624a092d73bd2ab098f304f120fbfdead6b86adc198a153d7fa182d2b0fe60e"
+    },
+    {
       "ruta": "planta-alauda/r301-60.png",
       "bytes": 18541,
       "sha256": "41394cccfe88375842a69fa0bf0707b48683f9c1d627362624bae76d5c8f62bb"
+    },
+    {
+      "ruta": "planta-alauda/r301-70.svg",
+      "bytes": 585,
+      "sha256": "70f1d9f4dd9044b8bb4476278c4deae9b793785b91dccb170efa0f1b494fc1d7"
+    },
+    {
+      "ruta": "planta-alauda/r305.png",
+      "bytes": 8793,
+      "sha256": "c90afbec5350d4d39b99353dd518423cec08eb7b08edc34389dd4f3735c3063c"
+    },
+    {
+      "ruta": "planta-alauda/r402.png",
+      "bytes": 47019,
+      "sha256": "cc0d7dbbc60349f8b9d041771ede7263f394ade414cf29045732956497652695"
+    },
+    {
+      "ruta": "planta-alauda/r502.png",
+      "bytes": 20021,
+      "sha256": "3c1e1c38062dceb01b45562db3df5b114933029c52882ba0bcca1d9b58720593"
+    },
+    {
+      "ruta": "planta-alauda/s13.png",
+      "bytes": 25591,
+      "sha256": "03e79a1ee90cf0b64bb7505b2d355c78952f612d6e2a5c9905a569c9db8285ee"
+    },
+    {
+      "ruta": "planta-alauda/s5.png",
+      "bytes": 9486,
+      "sha256": "e24a79099317da706513efbf0e4304f60b19631a09141740845b3e31c33cd520"
+    },
+    {
+      "ruta": "planta-alauda/s7-80.svg",
+      "bytes": 570,
+      "sha256": "7791dd8ab71bad607d76abc1ee937eeeee43b91ad26709aa83af9b0f101f6acb"
+    },
+    {
+      "ruta": "planta-alauda/s810-800.png",
+      "bytes": 11221,
+      "sha256": "e60b2ea0a6dd5d8b88d15177fa83fe841ebd7466ddb497c2aeb43ae6dbaae482"
+    },
+    {
+      "ruta": "planta-alauda/semaforo.svg",
+      "bytes": 291,
+      "sha256": "a34605c52b3491199b42b41cf434208492c920d30c3252f02b642b098cb3cc5a"
+    },
+    {
+      "ruta": "planta-alauda/triangular.svg",
+      "bytes": 281,
+      "sha256": "76d1fe543b8ab435cf9d1ce4cd3cf82a02100813f33b474636cfed0eddaad540"
     },
     {
       "ruta": "reconstruccion-estudio.js",
@@ -9576,13 +9681,18 @@
     },
     {
       "ruta": "revision-alauda.js",
-      "bytes": 12782,
-      "sha256": "ac55a7f1045ff537ca201bbaadf8b2ca021bb552a496f289bfb9531f3feb7aa6"
+      "bytes": 13194,
+      "sha256": "1dfd7dd84db565e839c2580a8f28e5031a251bfde778f91a93648172da751c3e"
     },
     {
       "ruta": "revision-visual.js",
       "bytes": 10009,
       "sha256": "f0e4511afdcb55c3e4ba1dcad1dd42d737fdacbb11893ee1f6f4ce635f6361be"
+    },
+    {
+      "ruta": "senales-alauda.js",
+      "bytes": 20339,
+      "sha256": "003963b69f4bd5217b36651383c4c53a6f1a5b92f55c93a376f9836523f59fda"
     },
     {
       "ruta": "study-analysis.js",

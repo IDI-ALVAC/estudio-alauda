@@ -16,8 +16,9 @@ function revisionLateralFilas() {
         const pk = c && Number.isFinite(o.pk) ? AlaudaPrograma.pkEnTiempo(o.t) : null;
         const detalle = enlace && PlantaAlauda.detalleFoto(o);
         return {
-            id:'obs:' + o.id, nombre:A.nombre(o), tipo:o.group === 'senales' ? 'Señal' : 'Balizamiento',
-            estado:o.state ? 'Contraste óptico · ' + o.state.replaceAll('_',' ') : 'Estado: sin evaluar',
+            id:'obs:' + o.id, nombre:A.nombre(o), tipo:o.group === 'senales' ? A.nombre(o) : 'Balizamiento',
+            icono:PlantaAlauda.pictograma(o),
+            estado:o.state ? (o.group === 'senales' ? 'Contraste inicial · ' : 'Contraste óptico · ') + o.state.replaceAll('_',' ') : 'Estado: sin evaluar',
             t:o.t, item:o, c,
             gps:c ? o.lat.toFixed(5) + ', ' + o.lon.toFixed(5) : '',
             pk:pk ? pk.replace(o.road + ' PK ', 'p.k. ') : '',
@@ -164,7 +165,7 @@ function pintarRevisionLateral() {
         row.tabIndex = 0;
         row.setAttribute('role', 'button');
         row.title = fila.nombre || fila.tipo;
-        row.setAttribute('aria-label', [fila.tipo, fila.nombre, fila.pk || fila.gps].filter(Boolean).join(' · '));
+        row.setAttribute('aria-label', [...new Set([fila.tipo, fila.nombre, fila.pk || fila.gps].filter(Boolean))].join(' · '));
         let foto;
         if (fila.foto?.url) {
             foto = new Image();
@@ -181,7 +182,16 @@ function pintarRevisionLateral() {
         datos.append(revisionLateralLinea('tipo', fila.tipo), revisionLateralLinea('', fila.estado),
             revisionLateralLinea('pk', fila.pk || (fila.gps ? 'p.k. sin asignar' : 'Sin posición GPS')));
         if (fila.gps) datos.append(revisionLateralLinea('gps', fila.gps));
-        row.append(foto, datos);
+        row.append(foto);
+        if (fila.icono) {
+            const pic = new Image(32,32);
+            pic.className = 'revision-icono';
+            pic.src = fila.icono;
+            pic.alt = '';
+            pic.style.cssText = 'object-fit:contain;flex:none';
+            row.append(pic);
+        }
+        row.append(datos);
         row.addEventListener('click', () => {
             cont.querySelectorAll('.revision-lateral-fila.selected').forEach(n => n.classList.remove('selected'));
             row.classList.add('selected');

@@ -77,7 +77,7 @@ function renderSignLegend() {
         !VISION.observations.some(o=>o.group==='senales' && FichasAlauda.enCapa(o))) return hideSignLegend();
     const gps = window.AlaudaPrograma?.ficha?.sincronizado;
     const html = gps ? '<strong>Estado:</strong>' + mapLegendRow({token:'--control-borde',etiqueta:'Sin evaluar'})
-        + vaCbPie('GPS de cámara') : vaCbPie('Solo en vídeo · sin GPS asociado');
+        + vaCbPie('GPS de cámara · Lectura visual en ficha') : vaCbPie('Solo en vídeo · sin GPS asociado');
     showMapLegend('senales',html,10,{titulo:'Señalización'});
 }
 

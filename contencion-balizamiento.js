@@ -1380,6 +1380,8 @@ function vaCbDistribuirRotulos(overlay,rect,labels,noticeText='Pendiente de revi
 // Paleta de la N-110, limitada al nombre guardado por el localizador de Alauda.
 // Ni la forma circular ni el color rojo acreditan el código o el texto de una señal.
 function vaCbTipoSenal(item) {
+    const visual=window.SenalesAlauda?.consulta(item);
+    if (visual) return visual.familia;
     if (vaCbCodigo(item)==='PD') return 'informacion';
     if (item.domain!=='senal') return null;
     const texto=String(item.class_name || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -1470,6 +1472,8 @@ function syncVisionOverlay(mediaTime) {
     for (const entry of entries) {
         const item=entry.item;
         if (!vaCbObservacionVisible(item)) continue;
+        const lectura=window.SenalesAlauda?.consulta(item);
+        if (lectura?.descartada) continue;
         const requiereMascara=vaCbRequiereMascara(item);
         if ((requiereMascara || item.road) && (entry.origin!=='model' || !vaCbEnFotograma(item,tc))) continue;
         const caja = vaCbCajaValida(entry.bbox);
@@ -1541,7 +1545,18 @@ function syncVisionOverlay(mediaTime) {
             label.short+=' · vista '+vista;
             label.detail+=' · vista '+vista;
         }
-        node._rotulo.textContent=label.short;
+        if (lectura) {
+            label.short=lectura.video || lectura.titulo;
+            label.detail=lectura.titulo+' · '+lectura.nota+' · Propuesta inicial: '+item.class_name;
+        }
+        if (node._rotulo.textContent!==label.short) node._rotulo.textContent=label.short;
+        if (lectura?.icono && !node._rotulo.firstElementChild) {
+            const pic=new Image(18,18);
+            pic.src=lectura.icono;
+            pic.alt='';
+            pic.style.cssText='object-fit:contain;vertical-align:middle;margin-right:4px;pointer-events:none';
+            node._rotulo.prepend(pic);
+        }
         node._rotulo.title=label.detail+(entry.videoMaskOnly ? '' : ' · Ver fotografía y detalle');
         node._rotulo.setAttribute('aria-label',node._rotulo.title);
         node._rotulo.style.display='block';

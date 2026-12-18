@@ -5,13 +5,12 @@
     const vigiladas = new WeakSet(), estilos = new WeakMap();
     const elem = id => document.getElementById(id);
     const encuadrar = ordenMapaAbrirGrupo;
-    let capa, pendiente = false, porCamara = new Map(), icono60, marco, sinCodigo;
+    let capa, pendiente = false, porCamara = new Map(), marco, sinCodigo;
+    const iconos = new Map();
     const id60 = '7aee70629a6721592322af7ed1b8fb77597dee5f33df27198cde77f28cf7fb1e';
 
     function pictograma(o) {
-        // Única coincidencia inequívoca con el catálogo de la edición d6eb8ae72604bca1.
-        return o?.id === id60 && o.road === 'M-612' && o.frame === 1096 && o.origen === 'Inventario visual'
-            && o.class_name === 'Límite de velocidad de 60 km/h, margen derecho.' ? 'planta-alauda/r301-60.png' : null;
+        return window.SenalesAlauda?.consulta(o)?.icono || null;
     }
     function fichasVisibles() {
         const serie = window.AlaudaPrograma?.ficha, fichas = [];
@@ -23,7 +22,8 @@
             const categoria = visionCategory(o.domain, o);
             if (!VISION.layers[categoria]?.getVisible() || !visionObservationSelected(o, dominio, clase)
                 || vaTipoOculto(categoria, o)) continue;
-            const ficha = {id:o.id, obs:o, categoria, t:o.t, rotulo:o.class_label || o.class_name,
+            const lectura = window.SenalesAlauda?.consulta(o);
+            const ficha = {id:o.id, obs:o, categoria, t:o.t, lectura, rotulo:lectura?.titulo || o.class_label || o.class_name,
                 coord:ol.proj.fromLonLat([o.lon,o.lat])};
             // Cada fotografía inventariada tiene su propia observación. Evitar la
             // segunda copia y que un inventario vuelva a dar de alta lo filtrado.
@@ -76,7 +76,7 @@
     window.PlantaAlauda = {abrirGrupo, coincidentes, pictograma, detalleFoto};
 
     function punto(fichas, categoria, simbolo, estilo, resumen = false) {
-        const referencia = fichas[Math.floor(fichas.length / 2)];
+        const referencia = !resumen && categoria==='senales' ? fichas[0] : fichas[Math.floor(fichas.length / 2)];
         const f = new ol.Feature({
             geometry:new ol.geom.Point(referencia.coord), orden_grupo:'alauda', video:VIDEO.currentName, fichas,
             n:fichas.length, position_reference:'video_camera', t:referencia.t,
@@ -140,7 +140,8 @@
     function posicionSenal(a, res, rot, puestos) {
         const [u,v] = ordenMapaPantalla(a.coord,res,rot);
         const dir = ordenMapaNormal(a.t) || [1,0];
-        const izq = /margen izquierd|ramal izquierd/i.test(a.rotulo) || vaCbLadoImagen(a.obs.bbox) === 'izquierda';
+        const izq = a.lectura?.margen ? a.lectura.margen === 'izquierda' :
+            /margen izquierd|ramal izquierd/i.test(a.obs.class_name) || vaCbLadoImagen(a.obs.bbox) === 'izquierda';
         const [nx,ny] = ordenMapaPantalla(dir,izq ? -1 : 1,rot);
         const despeje = Math.max(42,ordenMapaSemiancho(res)+12) + 19*Math.abs(nx) + 18.5*Math.abs(ny);
         let x,y;
@@ -157,9 +158,10 @@
         return [a.coord[0]+res*(Math.cos(rot)*dx+Math.sin(rot)*dy),
                 a.coord[1]+res*(Math.sin(rot)*dx-Math.cos(rot)*dy)];
     }
-    function senal(a, punta) {
+    function senal(grupo, punta) {
+        const a = grupo[0];
         const src = pictograma(a.obs), foto = detalleFoto(a.obs);
-        if (src) icono60 ||= new ol.style.Icon({src, width:29});
+        if (src && !iconos.has(src)) iconos.set(src,new ol.style.Icon({src, ...a.lectura.tamano}));
         if (!src && foto && !lectores.has(a.id)) lectores.set(a.id,new ol.style.Icon({
             src:foto.src, size:[foto.lado,foto.lado], offset:[foto.x,foto.y], scale:29/foto.lado
         }));
@@ -178,8 +180,20 @@
             new ol.style.Style({zIndex:0, geometry:new ol.geom.LineString([a.coord,punta]),
                 stroke:new ol.style.Stroke({color:'rgba(26,39,51,0.75)', width:1.2, lineDash:[3,3]})}),
             new ol.style.Style({zIndex:2,geometry,image:marco}),
-            new ol.style.Style({zIndex:3,geometry,image:src ? icono60 : lectores.get(a.id) || sinCodigo})];
-        return punto([a],a.categoria,punta,estilo);
+            new ol.style.Style({zIndex:3,geometry,image:src ? iconos.get(src) : lectores.get(a.id) || sinCodigo})];
+        // En los dos paneles compuestos se ven ambos mensajes en el mismo anclaje.
+        const extra = a.lectura?.otros[0];
+        if (extra && !extra.endsWith('/s810-800.png')) {
+            estilo.pop();
+            [src,extra].forEach((url,i) => {
+                const key = 'par'+i+url;
+                if (!iconos.has(key)) iconos.set(key,new ol.style.Icon({
+                    src:url, width:19, displacement:i ? [6,-6] : [-6,6]
+                }));
+                estilo.push(new ol.style.Style({zIndex:3+i,geometry,image:iconos.get(key)}));
+            });
+        }
+        return punto(grupo,a.categoria,punta,estilo);
     }
 
     // Las cajas de balizamiento de una misma foto no son un solo elemento.
@@ -203,8 +217,16 @@
     }
     function detalle(fichas, res) {
         const rot = ordenMapaRotacion(), puestos = [], ocupadas = [], salida = [], grupos = new Map();
+        const senales = new Map();
         for (const a of fichas) {
-            if (a.categoria === 'senales') salida.push(senal(a,posicionSenal(a,res,rot,puestos)));
+            if (a.categoria === 'senales') {
+                // Solo reunir vistas identificadas del mismo objeto. Compartir GPS no basta.
+                const clave=[...a.coord,a.obs.frame,a.lectura?.principal || a.id].join('|');
+                if (!senales.has(clave)) senales.set(clave,[]);
+                const vistas=senales.get(clave);
+                if (a.lectura?.principal===a.id) vistas.unshift(a);
+                else vistas.push(a);
+            }
             else if (a.categoria === 'balizamiento') salida.push(baliza(a,res,ocupadas));
             else {
                 // Compartir un símbolo de cámara no desduplica observaciones.
@@ -214,6 +236,7 @@
                 grupos.get(clave).push(a);
             }
         }
+        for (const vistas of senales.values()) salida.push(senal(vistas,posicionSenal(vistas[0],res,rot,puestos)));
         const bases = new Map();
         for (const grupo of grupos.values()) {
             const a = grupo[0];
@@ -237,7 +260,8 @@
             if (!porCamara.has(key)) porCamara.set(key,[]);
             porCamara.get(key).push(a);
         }
-        const puntos = ordenMapaAgrupa(res) ? insignias(fichas,res) : detalle(fichas,res);
+        const activas = fichas.filter(a => !a.lectura?.descartada);
+        const puntos = ordenMapaAgrupa(res) ? insignias(activas,res) : detalle(activas,res);
         fuente.clear(true);
         if (puntos.length) fuente.addFeatures(puntos);
     }
