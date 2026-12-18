@@ -46,7 +46,7 @@
 #video-player #n110-player[hidden],#cobertura-alauda[hidden],#study-import-media:disabled{display:none!important}
 #n110-player input{cursor:pointer}
 #n110-player :focus-visible{outline:2px solid #fff;outline-offset:1px}
-#study-vision-body #abrir-revisor-clases{margin-top:7px}
+#study-vision-body #abrir-revisor-clases{margin-top:4px}
 @media (max-width:500px){#n110-player button{font-size:11px!important;padding:4px!important}}
 
 #vision-layers .vision-option span.study-layer-name{margin:0;color:var(--text0);text-align:left;font-size:14px}

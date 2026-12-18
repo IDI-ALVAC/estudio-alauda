@@ -784,6 +784,7 @@ function closePopup() {
 // PANEL RESULTADOS
 // ═══════════════════════════════════════════
 function populateResults(hits) {
+    if (window.revisionLateralActiva?.()) { revisionLateralMarcar(hits); return; }
     const list = document.getElementById('results-list');
     const empty = document.getElementById('rp-empty');
     const stats = document.getElementById('rp-stats');
@@ -908,6 +909,7 @@ function populateResults(hits) {
 }
 
 function clearResults() {
+    if (window.revisionLateralActiva?.()) { revisionLateralMarcar([]); return; }
     document.getElementById('results-list').innerHTML = '';
     document.getElementById('results-list').appendChild(
         Object.assign(document.createElement('div'), { id:'rp-empty' })
@@ -944,9 +946,17 @@ function getSeverityLabel(props) {
 }
 
 function toggleResults() {
+    const ficha = document.getElementById('popup');
+    if (resultsOpen && ficha.dataset.lateral && ficha.style.display !== 'none') {
+        delete ficha.dataset.abrioPanel;
+        closePopup();
+    }
     resultsOpen = !resultsOpen;
     document.getElementById('results-panel').classList.toggle('open', resultsOpen);
     document.getElementById('tb-results')?.setAttribute('aria-expanded', String(resultsOpen));
+    // Recoger el panel (su X, «Resultados» o «Revisar detecciones») cierra también la lista de detecciones.
+    if (!resultsOpen && revisionLateralActiva()) cerrarRevisionLateral();
+    document.getElementById('abrir-revisor-clases')?.setAttribute('aria-expanded', String(resultsOpen && revisionLateralActiva()));
     setTimeout(() => map.updateSize(), 280);
 }
 

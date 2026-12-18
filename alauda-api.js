@@ -131,6 +131,8 @@
             points,cached:true,medios:row.medios};
     }
     function groupFor(category,label) {
+        // El hito HB sigue siendo balizamiento aunque su soporte sea una barrera.
+        if (category==='Contención y balizamiento' && /^HB\b/i.test(label)) return 'balizamiento';
         if (category==='Contención y balizamiento')
             return /^(BA|BH|IPN|PS|CP|PR)\b/.test(label) || /barrera|pretil/i.test(label)?'contencion':'balizamiento';
         return {'Firmes':'firmes','Señalización':'senales','Marcas Viales':'marcas_viales'}[category];

@@ -28,7 +28,7 @@ const MAP_LEGENDS = { plegadas: new Set(), auto: new Set(), recientes: new Map()
 // Margen sobre el vídeo y sobre el pie del mapa (escala), en píxeles.
 const MAP_LEGENDS_MARGEN = 8;
 const MAP_LEGENDS_PIE = 36;
-const MAP_LEGENDS_ANCHO = 290;
+const MAP_LEGENDS_ANCHO = 230;
 
 function mapLegendEscape(value) {
     return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
@@ -46,7 +46,7 @@ function mapLegendStyleSheet() {
     style.id = 'map-legend-style';
     style.textContent = [
         '#map-legends{position:absolute;left:8px;top:44px;z-index:550;display:flex;flex-direction:column;gap:6px;',
-        'width:max-content;max-width:min(280px,calc(100% - 16px));max-height:calc(100% - 60px);overflow-y:auto;pointer-events:none;}',
+        'width:max-content;max-width:min(220px,calc(100% - 16px));max-height:calc(100% - 60px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;}',
         '#map-legends:empty{display:none;}',
         '.map-legend{flex:0 0 auto;pointer-events:auto;background:var(--bg0);color:var(--text0);border:1px solid var(--border);',
         'border-radius:7px;box-shadow:var(--mapa-leyenda-sombra,none);font-size:11px;line-height:1.35;}',
@@ -59,7 +59,7 @@ function mapLegendStyleSheet() {
         '.map-legend-cuerpo{padding:6px 8px 7px;}',
         // Acordeón (21/10/2026): la desplegada cede alto y su cuerpo se desplaza;
         // las cabeceras plegadas siempre quedan a la vista.
-        '.map-legend:not(.plegada){flex:0 1 auto;min-height:60px;display:flex;flex-direction:column;}',
+        '.map-legend:not(.plegada){flex:0 0 auto;min-height:0;display:flex;flex-direction:column;}',
         '.map-legend:not(.plegada) .map-legend-cuerpo{overflow-y:auto;min-height:0;}',
         '.map-legend-fila{display:flex;align-items:center;gap:6px;padding:1px 0;}',
         '.map-legend-encabezado{color:var(--text2);font-size:10px;border-bottom:1px solid var(--border);margin-bottom:2px;padding-bottom:2px;}',
@@ -129,22 +129,7 @@ function ajustarMapLegends() {
         const secciones = Array.from(stack.children || []).filter(s => s && s.dataset && s.dataset.legend);
         MAP_LEGENDS.auto.clear();
         secciones.forEach(s => applyMapLegendFold(s, MAP_LEGENDS.plegadas.has(s.dataset.legend)));
-        // Alto NATURAL (sin el encogido del acordeón): cabecera + cuerpo completo.
-        const natural = s => (Number(s._legendHead?.offsetHeight) || 0) + 2
-            + (s.classList?.contains('plegada') ? 0 : Number(s._legendBody?.scrollHeight) || 0);
-        let total = secciones.reduce((suma, s) => suma + natural(s), 0) + 6 * Math.max(0, secciones.length - 1);
-        if (!Number.isFinite(total)) return [];
-        const candidatas = secciones.filter(s => !MAP_LEGENDS.plegadas.has(s.dataset.legend))
-            .sort((a, b) => (MAP_LEGENDS.recientes.get(a.dataset.legend) || 0) - (MAP_LEGENDS.recientes.get(b.dataset.legend) || 0));
-        // La más reciente (foco) no se pliega sola.
-        for (const s of candidatas.slice(0, -1)) {
-            if (total <= disponible) break;
-            const antes = natural(s);
-            MAP_LEGENDS.auto.add(s.dataset.legend);
-            applyMapLegendFold(s, true);
-            total -= Math.max(0, antes - natural(s));
-        }
-        return [...MAP_LEGENDS.auto];
+        return [];
     } finally {
         MAP_LEGENDS.ajustando = false;
     }
@@ -258,12 +243,12 @@ function applyMapLegendFold(section, plegada) {
 function toggleMapLegend(key, plegada) {
     const id = mapLegendKey(key);
     if (!id) return false;
-    // Una plegada sola (acordeón) se despliega con el primer clic.
+
     const actual = MAP_LEGENDS.plegadas.has(id) || MAP_LEGENDS.auto.has(id);
     const next = plegada === undefined ? !actual : Boolean(plegada);
     if (next) MAP_LEGENDS.plegadas.add(id); else MAP_LEGENDS.plegadas.delete(id);
     MAP_LEGENDS.auto.delete(id);
-    // Desplegada a mano: pasa a ser el foco y las demás ceden el sitio.
+
     if (!next) MAP_LEGENDS.recientes.set(id, ++MAP_LEGENDS.contador);
     const section = document.getElementById('map-legend-' + id);
     if (section) applyMapLegendFold(section, next);

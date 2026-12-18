@@ -54,6 +54,8 @@ const VA_CB_CATEGORIAS = ['contencion', 'balizamiento'];
 // confirmar)»; la salvedad es la misma de antes (el detector se entrenó antes
 // de separar la barrera de hormigón y no afirma el material), dicha sin jerga.
 const VA_CB_TIPOS = {
+    // Alauda entrega BH separado de BA. Color de barrera común, material aún por confirmar.
+    BH:{token:'--va-barrera-metalica', rotulo:'Barrera de hormigón (sin confirmar)'},
     BA:{token:'--va-barrera-metalica', rotulo:'Barrera metálica (sin confirmar)',
         nota:'La detección automática no distingue bionda, triple onda ni barrera de hormigón: el material está sin confirmar.'},
     PR:{token:'--va-pretil'}, IPN:{token:'--va-poste'}, PS:{token:'--va-poste'}, CP:{token:'--va-terminal'},
@@ -914,6 +916,12 @@ function vaCbHojaEstilo() {
         'width:max-content;box-sizing:border-box;overflow-wrap:anywhere;line-height:13px;',
         'font-family:inherit;text-align:left;border-top:0;border-right:0;border-bottom:0;pointer-events:auto;cursor:pointer;}',
         '#vision-overlay .va-cb-rotulo:focus-visible{outline:2px solid var(--azul);outline-offset:2px;}',
+        '#vision-overlay .va-cb-rotulo{z-index:2;}',
+        '#vision-overlay .va-cb-caja[data-senal] .va-cb-rotulo{background:var(--color-senal);border:0;',
+        'font:600 11px/14px system-ui,sans-serif;color:white;padding:1px 5px;}',
+        '#vision-overlay .va-cb-caja[data-senal="desconocida"] .va-cb-rotulo{color:#18212c;}',
+        '#vision-overlay .va-cb-caja[data-baliza] .va-cb-rotulo{font:600 12px/15px system-ui,sans-serif;',
+        'color:white;background:none;border:0;-webkit-text-stroke:3px #18212c;paint-order:stroke fill;}',
         '#vision-overlay .va-cb-guia{position:absolute;height:1px;transform-origin:0 50%;pointer-events:none;}',
         '#vision-overlay .va-cb-aviso{position:absolute;font:10px/14px sans-serif;color:var(--bg0);background:var(--texto);',
         'padding:2px 5px;border-radius:3px;pointer-events:none;}',
@@ -1119,6 +1127,7 @@ function balizamientoChinchetaCentro(id) {
 // ── Geometría de VA sobre el vídeo: sólo en el fotograma de origen ──
 function vaCbRequiereMascara(item) {
     if (item?.geometry_type!=='segmentation') return false;
+    if (item.segmentation?.source==='alauda_pinhole_panorama') return true;
     const firme=item.domain==='firme';
     const barrera=item.domain===VA_CB_DOMINIO && ['BA','BH','PR'].includes(vaCbCodigo(item));
     if (!firme && !barrera) return false;
@@ -1129,6 +1138,13 @@ function vaCbRequiereMascara(item) {
 }
 
 function vaCbEnFotograma(item, tc) {
+    // La serie de Alauda ofrece una fotografía por PTS y no incluye seguimiento.
+    // Validar el archivo y el PTS exactos, también para los objetos sin máscara.
+    if (item?.road && item.source_video) {
+        return item.source_video===VIDEO.currentName && Number.isInteger(item.frame) && item.frame>=0 &&
+            item.source_fps>0 && item.t===item.frame/item.source_fps && Number.isFinite(tc) &&
+            Math.abs(tc-item.t)<=5e-7;
+    }
     if (vaCbRequiereMascara(item)) {
         // El productor redondea el PTS a seis decimales al guardar la observación.
         const tolerance=5e-7+Number.EPSILON*Math.max(1,Math.abs(tc));
@@ -1244,9 +1260,14 @@ function vaCbAbrirFichaRotulo(node) {
             || context.video!==VIDEO.currentName || context.load!==(VIDEO.loadGeneration||0)
             || context.generation!==VISION.generation || context.observations!==VISION.observations
             || !VISION.observations.includes(context.item) || node.style.display==='none'
-            || typeof showDetectionEvidence!=='function') return false;
+            || !node.isConnected || !vaCbEnFotograma(context.item,videoOverlayTime())) return false;
     VIDEO.el?.pause?.();
     const item=context.item;
+    if (typeof window.FichasAlauda?.abrir==='function') {
+        window.FichasAlauda.abrir(item);
+        return true;
+    }
+    if (typeof showDetectionEvidence!=='function') return false;
     const feature=Object.values(VISION.layers||{}).flatMap(layer=>layer.getSource?.()?.getFeatures?.()||[])
         .find(value=>value.get('id')===item.id) || new ol.Feature({...item});
     const anchor=typeof featureReferenceCoordinate==='function' ? featureReferenceCoordinate(feature) : null;
@@ -1296,12 +1317,19 @@ function vaCbDistribuirRotulos(overlay,rect,labels,noticeText='Pendiente de revi
         overlay.appendChild(notice);overlay._aviso=notice;
     }
     const notice=overlay._aviso;
+    notice.style.display=noticeText && labels.length?'':'none';
     if (notice.textContent!==noticeText) notice.textContent=noticeText;
     notice.style.left=(rect.ox+4)+'px';notice.style.top=(rect.oy+4)+'px';
     notice.style.maxWidth=Math.max(1,rect.vw-8)+'px';
     const measured=notice.getBoundingClientRect?.();
     const obstacle={left:rect.ox+4,top:rect.oy+4,width:measured?.width||130,height:measured?.height||18};
-    const plan=vaCbPlanRotulos(rect,labels,[obstacle]);
+    // Las señales y balizas de la panorámica pueden ocupar apenas tres píxeles.
+    // Reserva también su caja real para que ningún rótulo oculte lo que identifica.
+    const libres=noticeText?[obstacle]:[];
+    for (const {node,x,y} of labels) if (node.matches('[data-senal],[data-baliza]')) {
+        libres.push({left:x,top:y,width:parseFloat(node.style.width),height:parseFloat(node.style.height)});
+    }
+    const plan=vaCbPlanRotulos(rect,labels,libres);
     overlay.dataset.rotulos=plan.overflow?'lista':'anclados';
     if (plan.overflow) {
         if (!overlay._lista) {
@@ -1337,14 +1365,80 @@ function vaCbDistribuirRotulos(overlay,rect,labels,noticeText='Pendiente de revi
     if (overlay._lista) overlay._lista.style.display='none';
     for (const [index,label] of labels.entries()) {
         const node=label.node,position=plan.positions[index];
-        node._rotulo.style.left=(position.left-label.x-2)+'px';
-        node._rotulo.style.top=(position.top-label.y-2)+'px';
+        const borde=node.style.borderWidth==='0px'?0:2;
+        node._rotulo.style.left=(position.left-label.x-borde)+'px';
+        node._rotulo.style.top=(position.top-label.y-borde)+'px';
         const endX=Math.max(position.left,Math.min(label.x,position.left+position.width));
         const endY=Math.max(position.top,Math.min(label.y,position.top+position.height));
         const dx=endX-label.x,dy=endY-label.y,length=Math.hypot(dx,dy);
-        node._guia.style.display=length>5?'block':'none';node._guia.style.left='-2px';node._guia.style.top='-2px';
+        node._guia.style.display=length>5?'block':'none';node._guia.style.left=-borde+'px';node._guia.style.top=-borde+'px';
         node._guia.style.width=length+'px';node._guia.style.background=node._rotulo.style.borderLeftColor;
         node._guia.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+    }
+}
+
+// Paleta de la N-110, limitada al nombre guardado por el localizador de Alauda.
+// Ni la forma circular ni el color rojo acreditan el código o el texto de una señal.
+function vaCbTipoSenal(item) {
+    if (vaCbCodigo(item)==='PD') return 'informacion';
+    if (item.domain!=='senal') return null;
+    const texto=String(item.class_name || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    if (/panel direccional|\bcartela\b|placa kilometrica|panel de distancia/.test(texto)) return 'informacion';
+    if (/\bpeligro\b|\bcurvas?\b|pavimento deslizante/.test(texto)) return 'peligro';
+    if (/\bprohibicion\b|\bprohibido\b|\blimite\b/.test(texto)) return 'prohibicion';
+    if (/\bobligacion\b/.test(texto)) return 'obligacion';
+    if (/\bstop\b/.test(texto)) return 'stop';
+    return 'desconocida';
+}
+
+// Las zonas de pulsación ampliadas de dos señales pueden solaparse en una
+// panorámica. Se elige el centro más cercano al puntero, sin mover ninguna caja.
+function vaCbSenalPulsada(node,event) {
+    if (!node.hasAttribute('data-senal')) return node;
+    let elegida=node, minimo=Infinity;
+    for (const otra of node.parentElement.querySelectorAll('[data-senal][data-pulsable]')) {
+        const r=otra.getBoundingClientRect();
+        const dx=Math.abs(event.clientX-r.left-r.width/2);
+        const dy=Math.abs(event.clientY-r.top-r.height/2);
+        if (dx>r.width/2+6 || dy>r.height/2+6) continue;
+        const distancia=dx*dx+dy*dy;
+        if (distancia<minimo) {minimo=distancia;elegida=otra;}
+    }
+    return elegida;
+}
+
+// Como en la N-110 se pulsa sobre la forma pintada, sin convertir la caja envolvente
+// de una máscara en una zona activa que tape a las demás detecciones.
+function vaCbPulsableSinNombre(node,activo,hasMask,detalle) {
+    if (!node._marco) {
+        const marco=document.createElement('div');
+        marco.setAttribute('aria-hidden','true');
+        marco.style.cssText='position:absolute;inset:-6px;pointer-events:none;cursor:pointer;';
+        node.prepend(marco);node._marco=marco;
+        // El evento click redondea a píxeles enteros. Conservar la precisión de pointerdown.
+        node.addEventListener('pointerdown',event=>{node._pulsada=vaCbSenalPulsada(node,event);});
+        node.addEventListener('click',event=>{
+            if (!node.hasAttribute('data-pulsable')) return;
+            const elegida=node._pulsada || vaCbSenalPulsada(node,event);
+            node._pulsada=null;
+            event.stopPropagation();vaCbAbrirFichaRotulo(elegida);
+        });
+    }
+    node.toggleAttribute('data-pulsable',activo);
+    const mascara=activo && hasMask;
+    node._marco.style.pointerEvents=activo && !mascara ? 'auto' : 'none';
+    // Los hitos y captafaros más pequeños no tienen hueco interior.
+    node._marco.style.clipPath=node.clientWidth<=8 || node.clientHeight<=8 ? 'none' :
+        'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,10px 10px,10px calc(100% - 10px),'
+        +'calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 10px,10px 10px)';
+    node.title=activo ? detalle+' · Ver fotografía y detalle' : '';
+    for (const forma of node._mask?.children || []) {
+        forma.style.pointerEvents=mascara ? 'visiblePainted' : '';
+        forma.style.cursor=mascara ? 'pointer' : '';
+        if (mascara && !forma.querySelector('title')) {
+            const titulo=document.createElementNS('http://www.w3.org/2000/svg','title');
+            titulo.textContent=node.title;forma.append(titulo);
+        }
     }
 }
 
@@ -1353,7 +1447,11 @@ function syncVisionOverlay(mediaTime) {
     if (!video) return 0;
     const overlay = vaCbOverlay(true);
     if (!overlay) return 0;
-    const ocultarCajas=()=>{for(const node of overlay._boxes.values()) node.style.display='none';};
+    const ocultarCajas=()=>{
+        for(const node of overlay._boxes.values()) node.remove();
+        overlay._boxes.clear();
+        overlay._lista?.replaceChildren();
+    };
     const observations = typeof VISION !== 'undefined' ? VISION.observations || [] : [];
     // Fuente independiente: sin sincronía acreditada con el vídeo abierto, sin cajas.
     if ((typeof VISION !== 'undefined' && VISION.independent) || video.seeking) { ocultarCajas();overlay.style.display = 'none'; return 0; }
@@ -1367,22 +1465,15 @@ function syncVisionOverlay(mediaTime) {
     const rotulos = [];
     const visibles=new Set();
     let dibujadas = 0;
-    // Mantener el aviso entre los fotogramas muestreados.
-    const muestraSegmentada=observations.find(item=>vaCbRequiereMascara(item) && vaCbObservacionVisible(item));
-    let mascaraNoDisponible=muestraSegmentada && (typeof visionMaskMatchesAlignedVideo!=='function'
-        || !visionMaskMatchesAlignedVideo({item:muestraSegmentada,mask:muestraSegmentada.segmentation})) ? muestraSegmentada : null;
     const entries = typeof visionOverlayEntries === 'function' ? visionOverlayEntries(observations,tc)
         : observations.filter(item=>vaCbEnFotograma(item,tc)).map(item=>({key:String(item.id),item,bbox:item.bbox,origin:'model'}));
     for (const entry of entries) {
         const item=entry.item;
         if (!vaCbObservacionVisible(item)) continue;
         const requiereMascara=vaCbRequiereMascara(item);
-        if (requiereMascara && (entry.origin!=='model' || !vaCbEnFotograma(item,tc))) continue;
+        if ((requiereMascara || item.road) && (entry.origin!=='model' || !vaCbEnFotograma(item,tc))) continue;
         const caja = vaCbCajaValida(entry.bbox);
-        if (!caja) {
-            if (requiereMascara) mascaraNoDisponible ||= item;
-            continue;
-        }
+        if (!caja) continue;
         const key = entry.key;
         let node = overlay._boxes.get(key);
         if (!node) {
@@ -1403,7 +1494,15 @@ function syncVisionOverlay(mediaTime) {
             overlay.appendChild(node); overlay._boxes.set(key, node);
         }
         const evaluacion=vaCbFirmeOverlayInfo(item);
-        const color = `var(${evaluacion?.token || vaCbToken(item)})`;
+        const categoria=vaCbCategoria(item),senal=vaCbTipoSenal(item);
+        const baliza=!senal && categoria==='balizamiento';
+        const color=senal ? SIGN_COLORS[senal] || '#ffeb3b'
+            : baliza ? automaticColors.balizamiento : `var(${evaluacion?.token || vaCbToken(item)})`;
+        if (senal) {
+            node.dataset.senal=senal;
+            node.style.setProperty('--color-senal',color);
+        } else node.removeAttribute('data-senal');
+        node.toggleAttribute('data-baliza',baliza);
         node.dataset.clasificacion=evaluacion?.kind || 'sin_evaluar';
         node.dataset.observationId=String(item.id);
         node.dataset.trackId=entry.trackId || '';
@@ -1417,17 +1516,17 @@ function syncVisionOverlay(mediaTime) {
         node.style.left = x + 'px'; node.style.top = y + 'px';
         node.style.width = (caja[2] * rect.vw) + 'px'; node.style.height = (caja[3] * rect.vh) + 'px';
         const hasMask=typeof visionOverlayMask==='function' && visionOverlayMask(node,entry,rect,caja,color,requiereMascara);
-        if ((entry.videoMaskOnly || requiereMascara) && !hasMask) {
-            if (requiereMascara) mascaraNoDisponible ||= item;
-            continue;
-        }
+        if ((entry.videoMaskOnly || requiereMascara) && !hasMask) continue;
         // Mantener los 2 px de borde: son parte del anclaje del SVG y del rótulo.
-        node.style.borderColor=requiereMascara ? 'transparent' : color;
-        node.style.boxShadow=requiereMascara ? 'none' : '';
+        const sinNombre=!verEtiquetado(categoria);
+        const sinCaja=hasMask || (categoria==='firmes' && !sinNombre);
+        node.toggleAttribute('data-sin-caja',sinCaja);
+        node.style.borderColor=sinCaja ? 'transparent' : color;
+        node.style.boxShadow=sinCaja || senal || baliza ? 'none' : '';
         // No dejar que un borde de dos píxeles imponga cuatro píxeles de anchura a un objeto muy pequeño.
         const minima=Math.min(caja[2]*rect.vw,caja[3]*rect.vh)<4;
         node.style.borderWidth=minima?'0px':'';
-        node.style.outline=minima&&!requiereMascara?'1px solid '+color:'';
+        node.style.outline=minima&&!sinCaja?'1px solid '+color:'';
         if(hasMask&&minima){
             node._mask.style.left=(-caja[0]*rect.vw)+'px';
             node._mask.style.top=(-caja[1]*rect.vh)+'px';
@@ -1435,6 +1534,13 @@ function syncVisionOverlay(mediaTime) {
         node._rotulo.style.borderLeftColor=color;
         node.dataset.geometry=hasMask ? 'segmentation' : 'bbox';
         const label=vaCbTextoRotulo(item,evaluacion,entry.origin,hasMask,tc);
+        // El código técnico queda en la ficha y en el detalle al pasar el puntero.
+        if (baliza) label.short=label.short.replace(/^[A-Z]{2,3}\s+-\s+/,'');
+        if (senal && item.vista && entries.some(e=>e.item.class_name===item.class_name && e.item.vista!==item.vista)) {
+            const vista=({frente:'frontal',dcha:'derecha',izq:'izquierda'})[item.vista] || item.vista;
+            label.short+=' · vista '+vista;
+            label.detail+=' · vista '+vista;
+        }
         node._rotulo.textContent=label.short;
         node._rotulo.title=label.detail+(entry.videoMaskOnly ? '' : ' · Ver fotografía y detalle');
         node._rotulo.setAttribute('aria-label',node._rotulo.title);
@@ -1445,7 +1551,8 @@ function syncVisionOverlay(mediaTime) {
             observations:VISION.observations};
         visibles.add(node);
         dibujadas++;
-        if (!verEtiquetado(vaCbCategoria(item))) {
+        vaCbPulsableSinNombre(node,sinNombre && !entry.videoMaskOnly,hasMask,label.detail);
+        if (sinNombre) {
             node._guia.style.display=node._rotulo.style.display='none';
             continue;
         }
@@ -1454,13 +1561,28 @@ function syncVisionOverlay(mediaTime) {
         const height=labelRect?.height || node._rotulo.offsetHeight || 17;
         rotulos.push({node,x,y,width,height,text:label.short});
     }
-    for(const node of overlay._boxes.values()) if(!visibles.has(node)) node.style.display='none';
-    if (dibujadas || mascaraNoDisponible) {
-        const tipo=mascaraNoDisponible?.domain==='firme' ? 'firme' : 'barrera';
-        const aviso=mascaraNoDisponible ? `Segmentación de ${tipo} no disponible en esta reproducción.` : 'Pendiente de revisión';
-        vaCbDistribuirRotulos(overlay,rect,rotulos,aviso);
+    for (const [id,node] of overlay._boxes) if (!visibles.has(node)) {
+        node.remove();
+        overlay._boxes.delete(id);
     }
-    overlay.style.display = dibujadas || mascaraNoDisponible ? 'block' : 'none';
+    // Durante la reproducción se nombra una sola vez cada máscara repetida.
+    // En pausa se recuperan todos los rótulos individuales.
+    if (!video.paused) {
+        const mayor=new Map();
+        for (const r of rotulos) if (r.node.hasAttribute('data-sin-caja')) {
+            const area=parseFloat(r.node.style.width)*parseFloat(r.node.style.height), previo=mayor.get(r.text);
+            if (!previo || area>previo.area) mayor.set(r.text,{area,r});
+        }
+        for (let i=rotulos.length-1;i>=0;i--) {
+            const r=rotulos[i];
+            if (!r.node.hasAttribute('data-sin-caja') || mayor.get(r.text).r===r) continue;
+            r.node._rotulo.style.display='none';r.node._guia.style.display='none';rotulos.splice(i,1);
+        }
+    }
+    const aviso=rotulos.some(r=>!r.node.matches('[data-senal],[data-baliza]'));
+    if (dibujadas) vaCbDistribuirRotulos(overlay,rect,rotulos,aviso?'Pendiente de revisión':'');
+    else overlay._lista?.replaceChildren();
+    overlay.style.display=dibujadas?'block':'none';
     return dibujadas;
 }
 

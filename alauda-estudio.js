@@ -10,7 +10,11 @@
         if(tipo==='gemelo'){
             if(contenedor)GemeloRecorridoLigero.desmontar(contenedor);
             contenedor=null;
-        }else mapaPNOA=null;
+        }else {
+            mapaPNOA=null;
+            id('study-cenital').checked=false;
+            id('cenital-status').textContent='';
+        }
         id(tipo==='gemelo'?'alauda-gemelo-window':'pnoa-reference-window')?.remove();
     }
     function cerrar(){cerrarVentana('gemelo');cerrarVentana('pnoa');}
@@ -185,10 +189,20 @@
     function cenital(){
         pnoa();
         if(!mapaPNOA)return;
+        id('study-cenital').checked=true;
+        id('cenital-status').textContent=AlaudaPrograma.ficha?.sincronizado ?
+            'Ortofoto PNOA · GPS de cámara' : 'Ortofoto PNOA · planta independiente del vídeo';
         const abrir=()=>mapaPNOA?.contentWindow?.postMessage({tipo:"alauda-cenital",carretera:AlaudaPrograma.ficha?.road},location.origin);
         if(mapaPNOA.contentDocument?.getElementById("fondo"))abrir();
         else mapaPNOA.addEventListener("load",abrir,{once:true});
     }
-    window.AlaudaEstudio={gemelo,pnoa,cenital,informe,cerrar};
+    function vistaCenital(abrir){
+        if(abrir)cenital();
+        else cerrarVentana('pnoa');
+    }
+    document.addEventListener('alauda-estudio-listo',()=>{
+        id('video-track-info').style.display='block';
+    });
+    window.AlaudaEstudio={gemelo,pnoa,cenital,informe,cerrar,vistaCenital};
     document.addEventListener('DOMContentLoaded',iniciar,{once:true});
 })();

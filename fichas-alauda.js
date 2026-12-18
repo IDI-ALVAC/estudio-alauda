@@ -125,10 +125,11 @@
         const cambiar = boton('detection-photo-toggle', 'Ver recorte', () => cargar(!completa));
         const enlace = fotoOptica(o)?.image_url;
         const referencia = enlace && AlaudaPrograma.fotoRevision(o.source_video, enlace);
+        const detalle = referencia && PlantaAlauda.detalleFoto(o);
         const vigente = () => panel.isConnected && actual(o) && el('popup').style.display !== 'none'
             && DETECTION_VIEW.generation === generacion;
         const generacion = DETECTION_VIEW.generation;
-        let completa = !referencia, datos;
+        let completa = !referencia && !o.bbox, datos;
         panel.append(figura, mensaje);
         cambiar.disabled = true;
         if (referencia || o.bbox) el('popup-actions').append(cambiar);
@@ -158,7 +159,21 @@
                 foto.id = 'detection-photo';
                 foto.dataset.frame = o.frame;
                 foto.dataset.vista = entera ? 'frame' : referencia ? 'optica' : 'crop';
+                figura.classList.remove('ampliada');
                 figura.replaceChildren(foto);
+                if (!entera && detalle && new URL(detalle.src,document.baseURI).pathname === new URL(foto.src).pathname) {
+                    // Ampliación de lectura de la hoja óptica. Conserva la imagen completa y su identidad.
+                    const {x,y,lado} = detalle;
+                    foto.style.setProperty('--hoja', 100 * foto.naturalWidth / lado + '%');
+                    foto.style.setProperty('--x', -100 * x / lado + '%');
+                    foto.style.setProperty('--y', -100 * y / lado + '%');
+                    const ampliar = boton('alauda-lamina', '', () => {
+                        const zoom = figura.classList.toggle('ampliada');
+                        ampliar.textContent = zoom ? 'Ver lámina' : 'Ver detalle';
+                    });
+                    figura.append(ampliar);
+                    ampliar.click();
+                }
                 if (entera) {
                     const marca = nuevo('canvas');
                     marca.setAttribute('aria-hidden', 'true');
@@ -189,41 +204,78 @@
         const feature = new ol.Feature({...o});
         if (coord) feature.setGeometry(new ol.geom.Point(coord));
         APP_STATE.selectedFeature = feature;
-        showPopup(coord, nombre(o), '<section id="planta-ficha"></section>');
+        const icono = PlantaAlauda.pictograma(o);
+        const titulo = icono ? 'R-301 · Límite 60 km/h' : nombre(o);
+        showPopup(coord, titulo, '<section id="planta-ficha"></section>', buildPopupActions(o, coord, feature));
+        if (revisionLateralActiva()) revisionLateralMarcar([{feature}]);
         const panel = el('planta-ficha');
         Object.assign(panel.dataset, {id:o.id, frame:o.frame, origen:o.origen, categoria:categoria(o), carretera:o.road});
-        const fuente = nuevo('p', capas[categoria(o)] + ' · ' + origen(o));
-        const lugar = coord ? 'GPS de cámara · ' + pk(o) + ' · fila ' + (o.frame + 1) :
-            'Sin posición GPS vinculada a la foto. Planta independiente del vídeo.';
-        panel.append(fuente, nuevo('p', o.road + ' · Foto ' + (o.frame+1) + ' · Fotograma ' + o.frame + ' · ' + segundos(o)), nuevo('p', lugar));
+        if (icono) {
+            const pictograma = new Image(54,54);
+            pictograma.src = icono;
+            pictograma.alt = titulo;
+            pictograma.className = 'alauda-pictograma';
+            panel.append(pictograma);
+        }
+        el('popup-actions').prepend(boton('detection-video', 'Ver en vídeo', () => ir(o)));
+        fotografia(panel, o);
+        const fila = (etiqueta,valor) => {
+            const linea = nuevo('div', '', 'popup-row');
+            linea.append(nuevo('span',etiqueta,'popup-k'), nuevo('span',valor,'popup-v'));
+            panel.append(linea);
+        };
+        fila('Nombre', titulo);
+        if (icono) fila('Margen', 'derecha');
+        fila('Posición', coord ? 'GPS de cámara · posición del elemento sin medir' :
+            'Sin posición GPS vinculada a la foto. Planta independiente del vídeo.');
+        if (coord) {
+            fila('Latitud',o.lat.toFixed(6));
+            fila('Longitud',o.lon.toFixed(6));
+        }
+        fila(o.state ? 'Contraste óptico' : 'Estado aparente', o.state ? o.state.replaceAll('_',' ') : 'Sin evaluar');
+        fila('Tiempo', segundos(o));
+        fila('Carretera',o.road + (coord ? ' · ' + pk(o) : ''));
+        fila('Foto', (o.frame+1) + ' · Fotograma ' + o.frame);
+        fila('Categoría',capas[categoria(o)]);
+        fila('Fuente',origen(o));
+        if (o.vista) fila('Vista', ({dcha:'derecha', izq:'izquierda', frente:'frontal'})[o.vista] || o.vista);
+        if (Number.isFinite(o.confidence)) fila('Confianza', o.confidence.toFixed(2).replace('.',','));
         if (o.id === 'b1cedcfdc5376652ac5de2ef17c572d60de779406b6aff24a3d9e8a243821466') {
             panel.append(nuevo('p', 'Revisión visual · El recuadro cae sobre el cielo. Esta propuesta no acredita una fisura en el firme.', 'alauda-aviso'));
         }
-        const iguales = VISION.observations.filter(a => a.frame === o.frame && (desdeMapa ? enCapa(a) : true));
+        const iguales = VISION.observations.filter(a => (a.frame === o.frame ||
+            (desdeMapa && coord && a.lat === o.lat && a.lon === o.lon)) && (!desdeMapa || enCapa(a)));
+        if (desdeMapa && !revisionLateralActiva()) {
+            populateResults(iguales.map(a => {
+                const punto = new ol.Feature({...a, class_label:PlantaAlauda.pictograma(a) ?
+                    'R-301 · Límite 60 km/h' : nombre(a), estado_aparente:'Sin evaluar'});
+                if (situada(a)) punto.setGeometry(new ol.geom.Point(posicion(a)));
+                return {feature:punto,layer:VISION.layers[a.group]};
+            }));
+            for (const [i,card] of el('results-list').querySelectorAll('.result-card').entries()) {
+                card.dataset.observacion = iguales[i].id;
+                card.classList.toggle('selected', iguales[i] === o);
+                card.tabIndex = 0;
+                card.setAttribute('role','button');
+                card.onkeydown = e => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+                };
+            }
+        }
         if (iguales.length > 1) {
             const otros = nuevo('select', '', 'f-input');
             otros.id = 'alauda-mismo-fotograma';
-            otros.setAttribute('aria-label', 'Figuras en este fotograma');
+            otros.setAttribute('aria-label', coord ? 'Figuras en esta posición de cámara' : 'Figuras en este fotograma');
             iguales.forEach((a,i) => {
-                const opcion = new Option((i+1) + ' · ' + corto(nombre(a),32), a.id);
+                const vista = a.vista && iguales.some(b => b !== a && nombre(b) === nombre(a)) ? a.vista + ' · ' : '';
+                const opcion = new Option((i+1) + ' · ' + vista + segundos(a) + ' · ' + corto(nombre(a),32), a.id);
                 opcion.title = nombre(a) + ' · ' + origen(a);
                 otros.add(opcion);
             });
             otros.value = o.id;
             otros.onchange = () => ficha(iguales[otros.selectedIndex], grupo, desdeMapa);
-            panel.append(otros);
+            panel.append(nuevo('p', iguales.length + (coord ? ' fichas en esta posición de cámara' : ' fichas en este fotograma')), otros);
         }
-        const vista = ({dcha:'derecha', izq:'izquierda', frente:'frontal'})[o.vista] || o.vista;
-        const estado = o.state ? 'Contraste óptico · ' + o.state.replaceAll('_', ' ') :
-            o.origen === 'Propuesta V2' ? 'Sin comprobar en campo' : 'Referencia visual';
-        const texto = [vista && 'Vista ' + vista, Number.isFinite(o.confidence) &&
-            'Confianza ' + o.confidence.toFixed(2).replace('.',','), estado].filter(Boolean).join(' · ');
-        const volver = boton('detection-video', 'Ver en vídeo', () => ir(o));
-        el('popup-actions').append(volver);
-        fotografia(panel, o);
-        panel.append(nuevo('p', texto, 'sec-hint'));
-        if (coord) panel.append(nuevo('p', 'Cámara · ' + o.lat.toFixed(6) + ', ' + o.lon.toFixed(6) +
-            '. Posición del elemento sin medir.', 'sec-hint'));
         const detalle = nuevo('details');
         detalle.append(nuevo('summary', 'Identificador de la observación'), nuevo('code', o.id));
         panel.append(detalle);
@@ -244,10 +296,11 @@
     // símbolos próximos que se agrupan por la escala actual.
     function seleccionarGrupo(grupo, elegido) {
         if (grupo.get('video') !== VIDEO.currentName) return;
-        const fichas = grupo.get('fichas').map(f => f.obs || VISION.observations.find(o => o.id === f.id))
-            .filter(o => actual(o) && situada(o) && enCapa(o)).sort(porTiempo);
+        const fichas = PlantaAlauda.coincidentes(grupo).map(f => f.obs)
+            .filter(o => actual(o) && situada(o) && enCapa(o));
         if (!fichas.length) return closePopup();
-        if (fichas.length === 1) return ficha(fichas[0], null, true);
+        if (fichas.length === 1 || (!elegido && grupo.get('fichas').length === 1))
+            return ficha(fichas[0], fichas.length > 1 ? grupo : null, true);
         cancelDetectionPopup();
         el('study-vision-details').close();
         const n = new Set(fichas.map(o => o.lon + ',' + o.lat)).size;
@@ -344,15 +397,21 @@
         el('alauda-buscar').oninput = recargar;
         el('alauda-anterior').onclick = () => { pagina--; listar(); };
         el('alauda-siguiente').onclick = () => { pagina++; listar(); };
-        el('results-list').before(boton('alauda-resultados-abrir', 'Revisar detecciones', abrirResultados));
+        el('vision-count-origin').onclick = abrirResultados;
         const aplicar = applyVisionFilters;
         applyVisionFilters = () => {
             aplicar();
             listar();
+            if (el('results-list').querySelector('[data-observacion]')) clearResults();
+            if (el('alauda-fichas-grupo') || (el('planta-ficha') &&
+                !VISION.observations.some(o => o.id === el('planta-ficha').dataset.id && actual(o) && enCapa(o)))) closePopup();
+            refrescarRevisionLateral();
         };
         const grupo = ordenMapaAbrirGrupo;
-        ordenMapaAbrirGrupo = f => f.get('orden_grupo') === 'alauda' ? seleccionarGrupo(f) : grupo(f);
+        ordenMapaAbrirGrupo = f => f.get('orden_grupo') === 'alauda' ?
+            (PlantaAlauda.abrirGrupo(f) || seleccionarGrupo(f)) : grupo(f);
         document.addEventListener('study-video-changed', () => {
+            if (el('results-list').querySelector('[data-observacion]')) clearResults();
             if (el('planta-ficha') || el('alauda-fichas-grupo')) closePopup();
             el('inventario-contrastado').open = false;
             el('alauda-categoria').value = '';
@@ -364,6 +423,7 @@
         recargar();
     }
     window.FichasAlauda = {
+        abrir:o => ficha(o,null,true), actual, enCapa, posicion, fotoOptica, nombre, cambiarPanel,
         verCamaras() {
             setVisionCategoryVisibility('marcas_viales',true,{allTypes:true});
             el('alauda-categoria').value = 'marcas_viales';
